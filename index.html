@@ -287,13 +287,13 @@ footer{background:#345e59!important;border-top-color:#d8bd8a!important;} footer 
 </style>
 <style>
 @media (max-width: 639px) {
-  .hero-ship-ticket { display:grid; grid-template-columns:minmax(0,1fr); width:100%; }
-  .hero-ship-ticket > div:first-child { border-right:0; border-bottom:1px dashed #161B1B; padding:8px 12px; }
+  .hero-ship-ticket { display:grid !important; grid-template-columns:minmax(0,1fr); width:100%; }
+  .hero-ship-ticket > div:first-child { width:100%; border-right:0 !important; border-bottom:1px dashed #161B1B; padding:8px 12px; }
   .hero-ship-ticket > div:not(:first-child) { padding:7px 12px; min-width:0; }
   .hero-ship-ticket > div:last-child { border-top:1px dashed #161b1b26; }
   .hero-ship-ticket > span { display:none; }
   .hero-headline h1 { font-size:clamp(48px,14vw,68px); }
-  .hero-headline .hero-at-home { position:static; display:block; width:max-content; margin:4px 0 0; transform:rotate(-6deg); font-size:34px; }
+  .hero-headline .hero-at-home { position:static !important; display:block; width:max-content; margin:4px 0 0; transform:rotate(-6deg); font-size:34px; }
   .hero-headline > div:first-child { gap:8px; }
   .hero-headline > div:first-child > span:first-child { font-size:10px; letter-spacing:.12em; }
   .hero-headline > div:first-child > span:last-child { flex-shrink:0; width:24px; }
@@ -355,7 +355,7 @@ footer{background:#345e59!important;border-top-color:#d8bd8a!important;} footer 
         <div class="lg:col-span-6 space-y-6 z-10">
           
           <!-- COMPACT RETRO TICKET: XE 2D CHẠY + 2 TRẠM NGĂN CÁCH GỌN GÀNG TRONG 1 HÀNG -->
-          <div class="hero-ship-ticket inline-flex flex-wrap items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0px_#11bab3] overflow-hidden max-w-full">
+          <div class="hero-ship-ticket sm:inline-flex sm:flex-wrap items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0px_#11bab3] overflow-hidden max-w-full">
             
             <!-- Cụm SHIP ONLY + Scooter 2D -->
             <div class="bg-primary text-white px-3 py-1.5 flex items-center gap-1.5 border-r-2 border-dashed border-ink shrink-0">
