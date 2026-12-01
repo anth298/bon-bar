@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BÔN BAR — Home Party | Cocktail Tận Cửa</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6EFE6',
+            creamDark: '#ECE2D4',
+            primary: {
+              DEFAULT: '#11bab3',
+              dark: '#0A8580',
+              deep: '#065A56',
+              light: '#DFF6F5'
+            },
+            ink: '#161B1B',
+            berry: '#D94154',
+            amberRetro: '#E88D34'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+            mono: ['"Space Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F6EFE6;
+      color: #161B1B;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Retro Paper Grain */
+    .bg-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Retro Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Retro Spinning Stamp & Sunburst */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 20s linear infinite;
+    }
+    .animate-spin-ultra-slow {
+      animation: spinSlow 50s linear infinite;
+    }
+
+    /* 2D Fun Scooter Delivery Bounce & Dash */
+    @keyframes scooterBounce {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(2px, -2px) rotate(-3deg); }
+      50% { transform: translate(4px, 0px) rotate(0deg); }
+      75% { transform: translate(1px, -1.5px) rotate(2deg); }
+    }
+    @keyframes windStreak {
+      0% { opacity: 0; transform: translateX(4px); }
+      50% { opacity: 1; transform: translateX(-2px); }
+      100% { opacity: 0; transform: translateX(-6px); }
+    }
+    .animate-scooter {
+      animation: scooterBounce 1.1s ease-in-out infinite;
+    }
+    .animate-wind-1 {
+      animation: windStreak 0.8s linear infinite;
+    }
+    .animate-wind-2 {
+      animation: windStreak 0.8s linear 0.35s infinite;
+    }
+
+    /* Floating Retro Elements */
+    @keyframes retroFloat1 {
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      50% { transform: translateY(-12px) rotate(-2deg); }
+    }
+    @keyframes retroFloat2 {
+      0%, 100% { transform: translateY(0px) rotate(6deg); }
+      50% { transform: translateY(10px) rotate(11deg); }
+    }
+    .float-1 { animation: retroFloat1 4.5s ease-in-out infinite; }
+    .float-2 { animation: retroFloat2 5.2s ease-in-out infinite; }
+
+    /* Rising Cocktail Fizz Bubbles */
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 0.75; }
+      100% { transform: translateY(-130px) scale(1.2); opacity: 0; }
+    }
+    .bubble-1 { animation: bubbleRise 3.2s ease-in infinite; }
+    .bubble-2 { animation: bubbleRise 4.1s ease-in 1.1s infinite; }
+    .bubble-3 { animation: bubbleRise 3.6s ease-in 2.2s infinite; }
+
+    /* Shake Animation on Validation Error */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-error {
+      animation: shakeError 0.35s ease-in-out;
+    }
+
+    /* Retro Tactile Button */
+    .btn-retro {
+      border: 2px solid #161B1B;
+      box-shadow: 4px 4px 0px #161B1B;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-retro:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #161B1B;
+    }
+    .btn-retro:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #161B1B;
+    }
+
+    /* Retro Menu Add Button */
+    .btn-add-retro {
+      border: 1.5px solid #161B1B;
+      box-shadow: 3px 3px 0px #161B1B;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-add-retro:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px #161B1B;
+    }
+    .btn-add-retro:active {
+      transform: translate(1.5px, 1.5px);
+      box-shadow: 1px 1px 0px #161B1B;
+    }
+
+    /* Retro Card Shadow */
+    .retro-card {
+      border: 1.5px solid #161B1B;
+      box-shadow: 5px 5px 0px #11bab3;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .retro-card:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 8px 8px 0px #11bab3;
+    }
+
+    /* Reveal on Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: none;
+    }
+  
+    /* BÔN BAR — colorful vintage print edition */
+    :root { --retro-orange:#C43D20; --retro-pink:#F5B1C6; --retro-yellow:#F5D477; --retro-mint:#BCE4D5; --retro-paper:#FFF3D9; --retro-olive:#566B39; }
+    body { background:#FFF3DF; }
+    header { background:#FFF3DF !important; border-bottom:2px solid #161B1B !important; }
+    header nav a:hover { color:var(--retro-orange) !important; }
+    .retro-hero { background:radial-gradient(ellipse at 88% 45%,#F7C4D1 0%,transparent 49%),radial-gradient(ellipse at 5% 85%,#F8DFA4 0%,transparent 46%),#FFF3DF; }
+    .retro-hero h1 { text-shadow:2px 3px 0 #E8C77B; }
+    .retro-hero h1 span { color:#087C77; }
+    .retro-hero .btn-retro { background:var(--retro-orange); }
+    .retro-hero .btn-retro:hover { background:#9F3019; }
+    .retro-hero #hero-parallax > div:last-child { background:#F5D477; box-shadow:10px 10px 0 #087C77; }
+    .retro-ticker { background:#F5D477 !important; color:#6F291C !important; }
+    #concept h2 span { color:var(--retro-orange); }
+    #concept > .grid > div:nth-child(1) { background:#BCE4D5; box-shadow:5px 5px 0 #087C77; }
+    #concept > .grid > div:nth-child(2) { background:#F5B1C6; box-shadow:5px 5px 0 #C43D20; }
+    #concept > .grid > div:nth-child(3) { background:#F5D477; box-shadow:5px 5px 0 #A86624; }
+    #menu { background-color:#F8D7D8; background-image:radial-gradient(#A7443920 1px,transparent 1px); background-size:18px 18px; border-color:#161B1B; }
+    #menu h2 { color:#8E331F; }
+    #menu .filter-btn:not(.active) { background:#FFF3D9; }
+    #menu .filter-btn.active { background:#086F6B; color:white; }
+    #menu .retro-card { --card-accent:#C43D20; background:#FFF3D9; box-shadow:5px 5px 0 var(--card-accent); }
+    #menu .retro-card:hover { box-shadow:8px 8px 0 var(--card-accent); }
+    #menu .retro-card[data-drink="berry-fizz"] { --card-accent:#B8394D; --card-art:#F5B1C6; --card-ink:#81293A; }
+    #menu .retro-card[data-drink="sunset-couple"] { --card-accent:#AE5425; --card-art:#F5D477; --card-ink:#783C1B; }
+    #menu .retro-card[data-drink="tropical-party"] { --card-accent:#087C77; --card-art:#BCE4D5; --card-ink:#065A56; }
+    #menu .retro-card[data-drink="emerald-sour"] { --card-accent:#566B39; --card-art:#DCE8A9; --card-ink:#384A25; }
+    #menu .retro-card[data-drink="crimson-party"] { --card-accent:#A83A29; --card-art:#F5BE99; --card-ink:#842C24; }
+    #menu .retro-card[data-drink="lychee-rose"] { --card-accent:#9B5277; --card-art:#E7C9E3; --card-ink:#78365C; }
+    #menu .retro-art { background:var(--card-art); color:var(--card-ink); min-height:156px; isolation:isolate; }
+    .retro-art::before { content:''; position:absolute; width:120px; height:120px; right:-18px; top:-35px; border:1px dashed currentColor; border-radius:50%; opacity:.35; z-index:-1; }
+    .retro-art::after { content:'✦'; position:absolute; right:18px; top:8px; font-size:38px; line-height:1; opacity:.8; }
+    .retro-art h3 { text-shadow:none; }
+    #menu .retro-card .btn-add-retro { background:var(--card-art); }
+    #menu .retro-card .btn-add-retro:hover { background:var(--card-ink); color:white; }
+    #checkout h2 { color:var(--retro-orange); }
+    #checkout .receipt-retro { background:#FFF8E8; box-shadow:8px 8px 0 #E6A4B8; }
+    #checkout .receipt-retro > div:first-child { background:#086F6B; background-image:repeating-linear-gradient(135deg,transparent 0 12px,#ffffff0a 12px 24px); }
+    footer { background:#174D47 !important; border-top-color:#F5D477 !important; }
+    footer .text-primary { color:#F5D477 !important; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+
+  
+    /* Groovy illustrated edition */
+    .groovy-art{display:block;width:100%;height:auto;}
+    .groovy-product,.groovy-concept-art{border:2px solid #30221f;border-radius:8px;overflow:hidden;background:#fff1cf;}
+    .groovy-product .groovy-art{aspect-ratio:360/210;object-fit:cover;transition:transform .3s;}
+    .retro-card:hover .groovy-art{transform:scale(1.035)}
+    .groovy-product-title{padding:12px 2px 16px;color:var(--card-ink);}
+    .groovy-concept-art{margin-bottom:16px;}
+    .groovy-strip,.groovy-end{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:stretch;border-block:2px solid #30221f;background:#F9CE62;overflow:hidden;}
+    .groovy-strip-art,.groovy-end-art{overflow:hidden;display:flex;align-items:center;}
+    .groovy-strip-art svg,.groovy-end-art svg{height:100%;min-height:150px;}
+    .groovy-strip-copy,.groovy-end>div:nth-child(2){display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 8px;color:#742e24;}
+    .groovy-strip-copy strong,.groovy-end strong{font-family: "Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,58px);line-height:.92;}
+    .groovy-strip-copy span,.groovy-strip-copy small{font-family:"Space Mono",monospace;font-size:10px;font-weight:bold;margin:8px 0;}
+    .groovy-end{background:#F5A2C4;}
+    #menu{background:#F6B4CD;background-image:radial-gradient(#b7496829 1px,transparent 1px);}
+    #menu .retro-card{background:#fff1cf;}
+    .retro-hero{background:radial-gradient(ellipse at 85% 50%,#F5A2C4 0%,transparent 55%),radial-gradient(ellipse at 5% 90%,#F9CE62 0%,transparent 50%),#FFF3DF;}
+    .retro-hero h1{color:#A83724;text-shadow:2px 3px 0 #F9CE62;}
+    #concept> .grid>div{border-radius:12px;}
+    @media(max-width:640px){.groovy-strip,.groovy-end{grid-template-columns:1fr 1.2fr}.groovy-strip-art:last-child,.groovy-end-art:last-child{display:none}.groovy-strip-copy strong,.groovy-end strong{font-size:28px}.groovy-strip-art svg,.groovy-end-art svg{min-height:120px}.groovy-strip-copy span,.groovy-strip-copy small{font-size:8px}}
+
+    /* Checkout: selected time and popover stacking */
+    #time-slots-grid .time-slot[aria-pressed="true"] {
+      background: #0A8580;
+      color: #fff;
+      border-color: #161B1B;
+      box-shadow: 2px 2px 0 #161B1B;
+    }
+    #custom-area-dropdown, #custom-datetime-picker { z-index: 1; }
+    #custom-area-dropdown:has(#area-dropdown-menu:not(.hidden)),
+    #custom-datetime-picker:has(#datetime-popover:not(.hidden)) { z-index: 60; }
+    #area-dropdown-menu, #datetime-popover { background-color: #F6EFE6; }
+
+  
+/* Soft printed editorial: flat pigment, fine borders, generous paper space */
+:root{--retro-orange:#a95d47;--retro-paper:#faf2e7;--retro-pink:#edd4d3;--retro-yellow:#ecd9ad;--retro-mint:#dce8df;}
+body,header{background:#faf2e7!important;} header{border-bottom:1px solid #b9a89a!important;}
+.retro-hero{background:#faf2e7;} .retro-hero h1{color:#a95d47;text-shadow:none;} .retro-hero h1 span{color:#287d78;}
+.retro-hero .btn-retro{background:#a95d47;} .retro-hero #hero-parallax>div:last-child{background:#e9c8b9;box-shadow:5px 6px 0 #86aaa4;border:1px solid #9d8274;border-radius:8px;}
+.retro-ticker{background:#e9d9b5!important;color:#79594b!important;border-color:#b8a58d!important;}
+#concept>.grid>div:nth-child(1){background:#e4ece3;} #concept>.grid>div:nth-child(2){background:#f2e1dc;} #concept>.grid>div:nth-child(3){background:#f1e7cf;}
+#concept>.grid>div:nth-child(n){border:1px solid #b8a69a;box-shadow:3px 4px 0 #d3c5b7;}
+#menu{background:#f2e4df;background-image:none;border-color:#cbb7ad;} #menu h2,#checkout h2{color:#955742;}
+#menu .retro-card{background:#faf4e9;border:1px solid #b9a99b;box-shadow:3px 4px 0 #d6c2b7;} #menu .retro-card:hover{box-shadow:4px 6px 0 #d6c2b7;}
+.groovy-product,.groovy-concept-art{border:0;border-radius:3px;} .groovy-strip{background:#f1e4d0;border-color:#c5b4a0;border-width:1px;} .groovy-strip-copy{color:#8e5949;}
+.btn-retro,.btn-add-retro{border-width:1px;box-shadow:2px 3px 0 #a28b7c;} .btn-retro:hover,.btn-add-retro:hover{box-shadow:3px 4px 0 #a28b7c;}
+#checkout .receipt-retro{box-shadow:4px 5px 0 #d9bfb9;} #checkout .receipt-retro>div:first-child{background:#387b73;background-image:none;}
+footer{background:#345e59!important;border-top-color:#d8bd8a!important;} footer .text-primary{color:#eed6a5!important;}
+
+</style>
+</head>
+<body class="font-sans antialiased bg-grain selection:bg-primary selection:text-white">
+
+  <!-- HEADER MINIMALIST -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-ink/15">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-primary border-2 border-ink shadow-[2px_2px_0px_#161B1B] text-white flex items-center justify-center group-hover:rotate-6 transition-transform overflow-hidden shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none">
+            <path d="M35 19 L43 23 L22 57 C17 65, 22 76, 32 76 C41 76, 46 67, 42 58 C39 51, 31 49, 25 53" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M43 23 L53 17 L53 75 M53 49 C62 44, 74 49, 74 61 C74 73, 62 77, 53 73" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col justify-center">
+          <span class="font-serif font-bold text-[23px] tracking-tight text-ink leading-[0.95]">bôn bar</span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-primary-dark font-bold leading-none mt-1">HOME PARTY</span>
+        </div>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-ink/80">
+        <a href="#concept" class="hover:text-primary-dark transition-colors">Trải nghiệm</a>
+        <a href="#menu" class="hover:text-primary-dark transition-colors">Menu Cocktail</a>
+        <a href="#checkout" class="hover:text-primary-dark transition-colors">Đặt tiệc nhanh</a>
+      </nav>
+
+      <!-- Quick Cart Button -->
+      <a href="#checkout" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cream border-2 border-ink shadow-[2px_2px_0px_#11bab3] text-ink text-xs font-bold uppercase tracking-wider hover:bg-primary hover:text-white transition-all">
+        <span>Giỏ tiệc</span>
+        <span id="header-badge" class="w-5 h-5 rounded-full bg-ink text-cream text-[11px] flex items-center justify-center font-mono">0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="retro-hero relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none opacity-[0.035]" style="background-image: linear-gradient(#161B1B 1px, transparent 1px), linear-gradient(90deg, #161B1B 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <svg class="hidden xl:block absolute right-6 top-12 w-48 h-48 text-primary/15 pointer-events-none rotate-12" viewBox="0 0 120 120" fill="none">
+      <path d="M25 30 H95 L60 68 Z" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M33 38 H87 L60 66 Z" fill="currentColor" opacity="0.35"/>
+      <line x1="60" y1="68" x2="60" y2="105" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="40" y1="105" x2="80" y2="105" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="88" cy="28" r="11" stroke="currentColor" stroke-width="2"/>
+      <line x1="78" y1="18" x2="48" y2="56" stroke="currentColor" stroke-width="2"/>
+      <circle cx="54" cy="48" r="4" fill="currentColor"/>
+    </svg>
+
+    <div class="max-w-6xl mx-auto px-5 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-6 z-10">
+          
+          <!-- COMPACT RETRO TICKET: XE 2D CHẠY + 2 TRẠM NGĂN CÁCH GỌN GÀNG TRONG 1 HÀNG -->
+          <div class="inline-flex flex-wrap items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0px_#11bab3] overflow-hidden max-w-full">
+            
+            <!-- Cụm SHIP ONLY + Scooter 2D -->
+            <div class="bg-primary text-white px-3 py-1.5 flex items-center gap-1.5 border-r-2 border-dashed border-ink shrink-0">
+              <svg class="w-5 h-5 text-white shrink-0 overflow-visible" viewBox="0 0 28 24" fill="none">
+                <line class="animate-wind-1" x1="0" y1="9" x2="4" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line class="animate-wind-2" x1="1" y1="14" x2="5" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <g class="animate-scooter">
+                  <path d="M7 16H19L21 10H17L15 6H12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M7 16C7 13.5 9 12 11.5 12H14V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="6" y="7" width="5" height="5" rx="1" fill="#161B1B" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="8.5" cy="17.5" r="2.5" fill="#161B1B" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="19.5" cy="17.5" r="2.5" fill="#161B1B" stroke="currentColor" stroke-width="1.8"/>
+                </g>
+              </svg>
+              <span class="font-mono text-[11px] font-bold uppercase tracking-wider">SHIP ONLY</span>
+            </div>
+
+            <!-- Trạm 01 -->
+            <div class="px-2.5 py-1.5 flex items-center gap-1.5 font-mono text-[11px] font-bold text-ink">
+              <span class="px-1.5 py-0.5 rounded bg-primary-light text-primary-deep border border-primary/50 text-[9px] leading-none">01</span>
+              <span>Vinhomes Grand Park</span>
+            </div>
+
+            <!-- Vách ngăn tách biệt 2 trạm -->
+            <span class="h-4 border-l border-dashed border-ink/35"></span>
+
+            <!-- Trạm 02 -->
+            <div class="px-2.5 py-1.5 flex items-center gap-1.5 font-mono text-[11px] font-bold text-ink">
+              <span class="px-1.5 py-0.5 rounded bg-creamDark text-ink border border-ink/30 text-[9px] leading-none">02</span>
+              <span>Linh Xuân (Thủ Đức)</span>
+            </div>
+
+          </div>
+
+          <!-- Editorial Stacked Headline -->
+          <div class="relative pt-2">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-primary-dark font-bold">CRAFT COCKTAIL • MIXOLOGY</span>
+              <span class="h-[1.5px] w-10 bg-ink/30"></span>
+            </div>
+            <h1 class="font-serif font-bold text-6xl sm:text-7xl md:text-[86px] text-ink leading-[0.86] tracking-tight">
+              PARTY<br/>
+              <span class="text-primary italic pr-2">BAR</span>
+            </h1>
+            <span class="font-script text-4xl sm:text-5xl md:text-6xl text-berry font-bold absolute top-4 left-40 sm:left-52 -rotate-6 select-none drop-shadow-[0_2px_0_#F6EFE6]">
+              at-home
+            </span>
+          </div>
+
+          <p class="text-base sm:text-lg text-ink/85 max-w-md leading-relaxed">
+            <strong class="text-ink font-bold">BÔN BAR khắp chốn, gói tiệc về nhà.</strong> Chỉ cần nhắn là ship tận cửa xuyên đêm, kèm bình vòi rót sành điệu và bộ phụ kiện boardgame khuấy động cuộc vui.
+          </p>
+
+          <!-- Stylish Retro Tactile Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#menu" class="btn-retro group px-7 py-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm tracking-wide inline-flex items-center gap-3">
+              <span>Chọn vị Cocktail</span>
+              <span class="font-mono text-xs bg-ink text-cream px-2 py-0.5 rounded group-hover:bg-white group-hover:text-ink transition-colors">
+                TỪ 89K
+              </span>
+            </a>
+
+            <a href="#concept" class="group px-6 py-4 rounded-xl bg-cream border-2 border-ink text-ink font-bold text-sm hover:bg-ink hover:text-cream transition-all inline-flex items-center gap-2.5">
+              <span>Khám phá gói tiệc</span>
+              <svg class="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Collage -->
+        <div class="lg:col-span-6 relative flex justify-center" id="hero-parallax">
+          
+          <!-- Rotating Circular Retro Seal Stamp -->
+          <div class="hidden sm:flex absolute -top-8 -left-4 z-20 w-28 h-28 items-center justify-center pointer-events-none">
+            <svg class="w-full h-full animate-spin-slow text-ink" viewBox="0 0 100 100">
+              <defs>
+                <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="#F6EFE6" stroke="#161B1B" stroke-width="1.5" />
+              <circle cx="50" cy="50" r="28" fill="#11bab3" stroke="#161B1B" stroke-width="1.5" />
+              <text font-size="7.6" font-family="Space Mono, monospace" font-weight="bold" fill="#161B1B" letter-spacing="1.3">
+                <textPath href="#circlePath" startOffset="0%">
+                  • BÔN BAR – HOME PARTY • MIXOLOGY
+                </textPath>
+              </text>
+            </svg>
+            <svg class="w-8 h-8 text-white absolute" viewBox="0 0 100 100" fill="none">
+              <path d="M35 19 L43 23 L22 57 C17 65, 22 76, 32 76 C41 76, 46 67, 42 58 C39 51, 31 49, 25 53" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M43 23 L53 17 L53 75 M53 49 C62 44, 74 49, 74 61 C74 73, 62 77, 53 73" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Main Poster Frame -->
+          <div class="relative w-full max-w-md aspect-[4/5] rounded-2xl border-2 border-ink bg-[#EFE5D8] p-4 sm:p-5 shadow-[10px_10px_0px_#11bab3]">
+            
+            <!-- Custom BÔN BAR retro editorial poster -->
+            <svg class="block w-full h-full" viewBox="0 0 360 450" role="img" aria-label="BÔN BAR Cocktail Party, từ 89K" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="450" fill="#f5e1d8"/><rect x="10" y="10" width="340" height="430" fill="none" stroke="#c59883" stroke-width=".8"/><text x="25" y="32" font-family="Space Mono, monospace" font-size="10" fill="#596d70">BÔN BAR / HOME PARTY</text><text x="25" y="98" font-family="Caveat, cursive" font-size="44" fill="#64858e" transform="rotate(-6 25 98)">Cocktail</text><text x="23" y="153" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="76" fill="#bd674b">PARTY</text><g transform="translate(15 150) scale(.95)"><g transform="translate(190 115) rotate(-8)"><path d="M-60 -39Q0 -48 59 -39Q48 10 5 22L4 66 34 72Q42 79 30 81H-30Q-40 76 -30 71L-4 66 -5 22Q-48 11 -60 -39Z" fill="#96aebc" opacity=".72"/><path d="M-50 -27Q0 -18 49 -28Q31 6 0 13Q-31 7 -50 -27Z" fill="#d4a067"/><path d="M-59 -39Q-5 -30 59 -39" fill="none" stroke="#f8f0de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 -18L42 -69" fill="none" stroke="#b97552" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="-18" rx="10" ry="12" fill="#a0a45c" transform="rotate(25 16 -18)"/></g><g transform="translate(120 61)"><path d="M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z" fill="#d8b763"/><circle r="17" fill="none" stroke="#fff4d9" stroke-width="1.5"/><path d="M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11" fill="none" stroke="#fff4d9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(282 58)"><path d="M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15" fill="none" stroke="#64858e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(275 155)" fill="#ce8fa5"><path d="M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z"/><circle r="5" fill="#f3cc75"/></g></g><g transform="translate(65 315)"><g transform="translate(0 0)" fill="#c98299"><path d="M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z"/><circle r="5" fill="#f3cc75"/></g><text text-anchor="middle" y="4" fill="#fff7ed" font-size="9" font-weight="700">89K</text></g><text x="25" y="363" font-family="Caveat, cursive" font-size="25" fill="#64858e" transform="rotate(-3 25 363)">Sip, savor, celebrate!</text><path d="M25 378Q178 381 335 378" stroke="#c59883" fill="none"/><text x="25" y="400" font-family="Space Mono, monospace" font-size="11" fill="#596d70">6 PM – 2 AM</text><text x="335" y="400" text-anchor="end" font-family="Space Mono, monospace" font-size="11" fill="#596d70">SHIP ONLY</text><text x="25" y="424" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#596d70">FREE BOARDGAME • THỦ ĐỨC</text></svg>
+
+            <!-- Floating 2D Retro Dice Badge -->
+            <div class="float-1 absolute -top-6 -right-4 w-16 h-16 rounded-2xl bg-primary text-white border-2 border-ink shadow-[4px_4px_0px_#161B1B] flex flex-col items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                <circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/>
+                <circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/>
+                <circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+                <circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/>
+                <circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>
+              </svg>
+              <span class="font-mono text-[8px] uppercase tracking-wider mt-0.5 font-bold">Roll It</span>
+            </div>
+
+            <!-- Floating Vintage Ace Playing Card Badge -->
+            <div class="float-2 absolute -bottom-6 -left-4 bg-cream px-3.5 py-2.5 rounded-xl border-2 border-ink shadow-[4px_4px_0px_#11bab3] flex items-center gap-3">
+              <div class="w-10 h-14 rounded-md border-2 border-ink bg-white flex flex-col justify-between px-1.5 py-1 leading-none">
+                <span class="text-berry font-serif text-[11px] font-bold self-start">A</span>
+                <svg class="w-3.5 h-3.5 text-berry self-center" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="text-berry font-serif text-[11px] font-bold self-end rotate-180">A</span>
+              </div>
+              <div class="text-left leading-tight">
+                <span class="font-mono text-[9px] font-bold uppercase text-primary-dark block">Party Kit</span>
+                <span class="text-xs font-bold text-ink">Bài tây & Ly shot</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RETRO MARQUEE TICKER -->
+  <div class="retro-ticker border-y-2 border-ink bg-primary text-white py-3 overflow-hidden select-none">
+    <div class="animate-marquee font-mono text-xs sm:text-sm font-bold tracking-widest uppercase flex items-center gap-8">
+      <span>★ SHIP ONLY: VINHOMES GRAND PARK & LINH XUÂN (THỦ ĐỨC CŨ)</span>
+      <span>✦</span>
+      <span>OPEN FROM: 6 PM - 2 AM</span>
+      <span>✦</span>
+      <span>COCKTAIL TỪ 89K</span>
+      <span>✦</span>
+      <span>TẶNG KÈM XÚC XẮC & BÀI TÂY</span>
+      <span>✦</span>
+      <span>★ SHIP ONLY: VINHOMES GRAND PARK & LINH XUÂN (THỦ ĐỨC CŨ)</span>
+      <span>✦</span>
+      <span>OPEN FROM: 6 PM - 2 AM</span>
+      <span>✦</span>
+      <span>COCKTAIL TỪ 89K</span>
+      <span>✦</span>
+      <span>TẶNG KÈM XÚC XẮC & BÀI TÂY</span>
+      <span>✦</span>
+    </div>
+  </div>
+
+  <!-- CONCEPT HIGHLIGHTS -->
+  <section id="concept" class="py-16 md:py-24 max-w-6xl mx-auto px-5 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// THE EXPERIENCE</span>
+        <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Không chỉ là đồ uống,<br/>đó là <span class="italic text-primary-dark">vibe cuộc vui.</span></h2>
+      </div>
+      <p class="text-sm text-ink/75 max-w-sm">
+        Mô hình <strong>Ship Only</strong> chuyên biệt cho tiệc tại gia. Bạn chỉ cần bật playlist chill, bình cocktail và đồ chơi khuấy động không khí đã có Bôn Bar giao tận cửa.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-cream border-2 border-ink shadow-[4px_4px_0px_#11bab3] hover:-translate-y-1 transition-transform">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs text-primary-dark font-bold">01 / SHIP ONLY</span>
+          <svg class="w-9 h-9 text-primary" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#DFF6F5" stroke="#161B1B" stroke-width="1.5"/>
+            <path d="M20 8L11 19H18L16 28L25 17H18L20 8Z" fill="#11bab3" stroke="#161B1B" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="groovy-concept-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" aria-hidden="true" class="groovy-art"><rect width="360" height="210" fill="#e2ece4"/><g transform="translate(175 111) rotate(-5)"><circle cx="-57" cy="36" r="24" fill="#87928e"/><circle cx="59" cy="36" r="24" fill="#87928e"/><circle cx="-57" cy="36" r="13" fill="#f5ecdc"/><circle cx="59" cy="36" r="13" fill="#f5ecdc"/><path d="M-76 30Q-78 -5 -42 -12H-18L-9 22H34L42 -32 60 -28 77 31Z" fill="#80aaa5"/><rect x="-80" y="-52" width="49" height="40" rx="5" fill="#d6a173"/><path d="M-29 -15H3" stroke="#7f6f65" stroke-width="8" stroke-linecap="round"/><path d="M38 -30L34 -52H52" fill="none" stroke="#788d89" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(290 56)"><path d="M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15" fill="none" stroke="#89a29b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="18" y="191" fill="#85665d" font-family="Caveat, cursive" font-size="17" transform="rotate(-5 18 191)">on the way</text></svg></div><h3 class="font-serif font-bold text-2xl mb-2">Giao Tận Cửa Siêu Tốc</h3>
+        <p class="text-sm text-ink/75 leading-relaxed">
+          Phục vụ giao nhanh tận nơi tại <strong>Vinhomes Grand Park</strong> và khu vực <strong>Linh Xuân (Thủ Đức cũ)</strong> xuyên suốt từ chiều tối tới khuya.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-cream border-2 border-ink shadow-[4px_4px_0px_#11bab3] hover:-translate-y-1 transition-transform">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs text-primary-dark font-bold">02 / DISPENSER</span>
+          <svg class="w-9 h-9 text-berry" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#FDE8EB" stroke="#161B1B" stroke-width="1.5"/>
+            <path d="M10 12H26C26 16.5 22.5 19.5 18 19.5C13.5 19.5 10 16.5 10 12Z" fill="#D94154" stroke="#161B1B" stroke-width="1.5"/>
+            <path d="M18 19.5V26M13 26H23" stroke="#161B1B" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="24" cy="11" r="2.5" fill="#E88D34" stroke="#161B1B" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="groovy-concept-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" aria-hidden="true" class="groovy-art"><rect width="360" height="210" fill="#f2dedb"/><g transform="translate(182 104) rotate(-3)"><path d="M-47 -54Q-48 -67 -31 -68H31Q49 -66 47 -53L51 53Q49 65 36 65H-37Q-51 65 -51 52Z" fill="#b9ada8" opacity=".55"/><path d="M-44 -25Q-12 -30 44 -22L45 51Q44 59 35 59H-36Q-44 57 -44 49Z" fill="#cb8a83"/><rect x="-37" y="-75" width="74" height="12" rx="5" fill="#c9a56c"/><path d="M22 45H59V54H37V68H27V54H22Z" fill="#9a8169"/><path d="M-25 -12l17 -6 9 19 -20 9Z M10 3l18 5 -5 20 -20 -6Z" fill="#fff0da" opacity=".7"/><path d="M-37 -48L-38 35" fill="none" stroke="#fff5df" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(265 64)" fill="#d29aab"><path d="M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z"/><circle r="5" fill="#f3cc75"/></g><text x="18" y="191" fill="#85665d" font-family="Caveat, cursive" font-size="17" transform="rotate(-5 18 191)">pour & share</text></svg></div><h3 class="font-serif font-bold text-2xl mb-2">Bình Vòi Rót Sành Điệu</h3>
+        <p class="text-sm text-ink/75 leading-relaxed">
+          Cocktail pha tươi chuẩn vị bar, đóng trong bình tiệc có vòi gạt tiện lợi. Tự tay rót từng ly shot hay ly highball cực "nghệ" ngay tại bàn.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-cream border-2 border-ink shadow-[4px_4px_0px_#11bab3] hover:-translate-y-1 transition-transform">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs text-primary-dark font-bold">03 / PARTY KIT</span>
+          <svg class="w-9 h-9 text-ink" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" fill="#ECE2D4" stroke="#161B1B" stroke-width="1.5"/>
+            <rect x="11" y="9" width="11" height="15" rx="2" transform="rotate(-8 11 9)" fill="#FFFFFF" stroke="#161B1B" stroke-width="1.4"/>
+            <rect x="15" y="10" width="11" height="15" rx="2" transform="rotate(8 15 10)" fill="#FFFFFF" stroke="#161B1B" stroke-width="1.4"/>
+            <path d="M20.5 16.5C20.5 15.6 19.8 15 19 15C18.4 15 18 15.4 18 15.4C18 15.4 17.6 15 17 15C16.2 15 15.5 15.6 15.5 16.5C15.5 18 18 19.5 18 19.5C18 19.5 20.5 18 20.5 16.5Z" fill="#D94154"/>
+          </svg>
+        </div>
+        <div class="groovy-concept-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" aria-hidden="true" class="groovy-art"><rect width="360" height="210" fill="#f4e6ca"/><g transform="translate(143 102) rotate(-15)"><rect x="-37" y="-58" width="74" height="116" rx="7" fill="#fff6e5" stroke="#b3a18d"/><text x="-27" y="-33" fill="#b97276" font-size="22" font-family="Georgia">A</text><path d="M0 26C-55 -8 -7 -34 0 -10C21 -39 47 -7 0 26Z" fill="#c88188"/></g><g transform="translate(229 119) rotate(17)"><rect x="-35" y="-35" width="70" height="70" rx="12" fill="#a8bcb1"/><circle cx="-18" cy="-18" r="5" fill="#fff4de"/><circle cx="18" cy="-18" r="5" fill="#fff4de"/><circle cx="0" cy="0" r="5" fill="#fff4de"/><circle cx="-18" cy="18" r="5" fill="#fff4de"/><circle cx="18" cy="18" r="5" fill="#fff4de"/></g><g transform="translate(285 53)"><path d="M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15" fill="none" stroke="#b88e69" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="18" y="191" fill="#85665d" font-family="Caveat, cursive" font-size="17" transform="rotate(-5 18 191)">let’s play</text></svg></div><h3 class="font-serif font-bold text-2xl mb-2">Full Đồ Chơi Đi Kèm</h3>
+        <p class="text-sm text-ink/75 leading-relaxed">
+          Đặt bình tiệc được cho mượn/tặng kèm cốc lắc xúc xắc, bộ bài tây Bôn Bar và ly shot chuẩn chỉnh cho cuộc vui tới bến.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE COCKTAIL MENU -->
+  <section id="menu" class="py-16 md:py-24 bg-creamDark/60 border-y-2 border-ink/15">
+    <div class="max-w-6xl mx-auto px-5">
+      
+      <div class="text-center max-w-xl mx-auto mb-10 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// SIGNATURE MENU</span>
+        <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Chọn Vibe Cho Tiệc Nay</h2>
+        <p class="text-sm text-ink/70 mt-2">Bấm chọn món bạn thích, hệ thống sẽ tự động tính tổng vào phiếu đặt hàng bên dưới.</p>
+      </div>
+
+      <!-- Vibe Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="vibe-filters">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-primary text-white border-2 border-ink shadow-[2px_2px_0px_#161B1B] transition-all cursor-pointer">
+          Tất cả món
+        </button>
+        <button data-filter="couple" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cream text-ink border-2 border-ink/30 hover:border-ink transition-all cursor-pointer">
+          Couple Date
+        </button>
+        <button data-filter="chill" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cream text-ink border-2 border-ink/30 hover:border-ink transition-all cursor-pointer">
+          Xả Stress Nhẹ Nhàng
+        </button>
+        <button data-filter="party" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cream text-ink border-2 border-ink/30 hover:border-ink transition-all cursor-pointer">
+          Bình Tiệc Nhóm Đông
+        </button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="menu-grid"></div>
+
+    </div>
+  </section>
+
+  <div class="groovy-strip"><div class="groovy-strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" aria-hidden="true" class="groovy-art"><rect width="360" height="210" fill="#f2e4cc"/><g transform="translate(190 105) rotate(-9)"><path d="M-60 -39Q0 -48 59 -39Q48 10 5 22L4 66 34 72Q42 79 30 81H-30Q-40 76 -30 71L-4 66 -5 22Q-48 11 -60 -39Z" fill="#a2b0ba" opacity=".72"/><path d="M-50 -27Q0 -18 49 -28Q31 6 0 13Q-31 7 -50 -27Z" fill="#d1a065"/><path d="M-59 -39Q-5 -30 59 -39" fill="none" stroke="#f8f0de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 -18L42 -69" fill="none" stroke="#b97552" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="16" cy="-18" rx="10" ry="12" fill="#a0a45c" transform="rotate(25 16 -18)"/></g><g transform="translate(113 61)"><path d="M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z" fill="#d9b671"/><circle r="17" fill="none" stroke="#fff4d9" stroke-width="1.5"/><path d="M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11" fill="none" stroke="#fff4d9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="groovy-strip-copy"><span> BÔN BAR / HOME PARTY </span><strong>Good drinks.<br>Good company.</strong></div><div class="groovy-strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" aria-hidden="true" class="groovy-art"><rect width="360" height="210" fill="#f1deda"/><g transform="translate(174 108) rotate(8)"><path d="M-35 -65Q0 -73 35 -63L26 60Q0 70 -25 59Z" fill="#b5b5cf" opacity=".65"/><path d="M-29 -39Q-4 -32 29 -41L22 54Q0 62 -21 53Z" fill="#bd829b" opacity=".88"/><path d="M-23 -24l21 -7 9 23 -24 8Z M5 11l19 4 -6 20 -20 -5Z M-20 23l17 -4 8 20 -20 5Z" fill="#fff5e8" opacity=".67"/><path d="M-15 -54L-25 -86L-3 -91" fill="none" stroke="#d28a50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-32 -63Q0 -55 34 -63" fill="none" stroke="#b5b5cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(258 56)" fill="#ce91a5"><path d="M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z"/><circle r="5" fill="#f3cc75"/></g></svg></div></div>
+  <!-- CHECKOUT SECTION -->
+  <section id="checkout" class="relative z-30 py-16 md:py-24 max-w-5xl mx-auto px-5 reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- Left: Customer Info Form -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// BOOKING TICKET • SHIP ONLY</span>
+          <h2 class="font-serif font-bold text-4xl text-ink mt-1">Chốt Đơn Trong 10 Giây</h2>
+          <p class="text-sm text-ink/70 mt-1">Nhận đơn giao tận nơi từ <strong>6 PM – 2 AM</strong>. Điền thông tin bên dưới để gửi qua Zalo hoặc Email ngay.</p>
+        </div>
+
+        <form id="order-form" novalidate class="space-y-4">
+          <!-- Tên & Số điện thoại -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="field-name">
+              <label class="block text-xs font-bold uppercase tracking-wider text-ink/75 mb-1.5">Tên của bạn *</label>
+              <input type="text" id="cust-name" placeholder="VD: Hoàng Ân" oninput="clearFieldError('name')" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-ink/25 focus:border-ink focus:shadow-[3px_3px_0px_#11bab3] focus:outline-none text-sm transition-all" />
+              <p id="err-name" class="hidden mt-1.5 text-[11px] font-semibold text-berry flex items-center gap-1">
+                <span>⚠</span><span>Vui lòng nhập tên của bạn</span>
+              </p>
+            </div>
+
+            <div id="field-phone">
+              <label class="block text-xs font-bold uppercase tracking-wider text-ink/75 mb-1.5">Số điện thoại / Zalo *</label>
+              <input type="tel" id="cust-phone" placeholder="09xx xxx xxx" oninput="clearFieldError('phone')" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-ink/25 focus:border-ink focus:shadow-[3px_3px_0px_#11bab3] focus:outline-none text-sm font-mono transition-all" />
+              <p id="err-phone" class="hidden mt-1.5 text-[11px] font-semibold text-berry flex items-center gap-1">
+                <span>⚠</span><span>SĐT chưa đúng (10 số, VD: 0901234567)</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Custom Retro Dropdown: Khu vực Ship -->
+          <div class="relative z-40" id="custom-area-dropdown">
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink/75 mb-1.5">Khu vực Ship *</label>
+            <input type="hidden" id="cust-area" value="Vinhomes Grand Park" />
+
+            <button type="button" id="area-dropdown-btn" onclick="toggleAreaDropdown()" class="relative w-full pl-10 pr-12 py-3 rounded-xl bg-white border-2 border-ink text-ink text-sm font-semibold shadow-[3px_3px_0px_#11bab3] hover:bg-primary-light/20 focus:outline-none text-left flex items-center justify-between cursor-pointer transition-all">
+              <span class="pointer-events-none absolute left-3.5 flex items-center text-primary-dark">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/>
+                  <circle cx="12" cy="11" r="2"/>
+                </svg>
+              </span>
+              <span id="area-selected-label" class="truncate">01 • Vinhomes Grand Park</span>
+              <span class="pointer-events-none absolute right-2.5 flex items-center">
+                <span class="w-7 h-7 rounded-lg bg-primary text-white border border-ink flex items-center justify-center">
+                  <svg id="area-chevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <div id="area-dropdown-menu" class="hidden absolute left-0 right-0 mt-2 z-50 rounded-xl bg-cream border-2 border-ink shadow-[5px_5px_0px_#161B1B] overflow-hidden divide-y divide-ink/15">
+              <button type="button" onclick="selectArea('Vinhomes Grand Park', '01 • Vinhomes Grand Park')" class="area-option w-full px-4 py-3 text-left text-sm font-semibold flex items-center justify-between bg-primary-light/60 text-primary-deep hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-primary text-white border border-ink font-bold">01</span>
+                  <span>Vinhomes Grand Park</span>
+                </span>
+                <span class="check-mark font-mono text-xs font-bold">✓</span>
+              </button>
+
+              <button type="button" onclick="selectArea('Linh Xuân (Thủ Đức cũ)', '02 • Linh Xuân (Thủ Đức cũ)')" class="area-option w-full px-4 py-3 text-left text-sm font-semibold flex items-center justify-between bg-white text-ink hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-cream border border-ink text-ink font-bold">02</span>
+                  <span>Linh Xuân (Thủ Đức cũ)</span>
+                </span>
+                <span class="check-mark font-mono text-xs font-bold hidden">✓</span>
+              </button>
+
+              <button type="button" onclick="selectArea('Khu vực lân cận Thủ Đức', '03 • Khu vực lân cận Thủ Đức')" class="area-option w-full px-4 py-3 text-left text-sm font-semibold flex items-center justify-between bg-white text-ink hover:bg-primary hover:text-white transition-colors cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-cream border border-ink text-ink font-bold">03</span>
+                  <span>Khu vực lân cận Thủ Đức</span>
+                </span>
+                <span class="check-mark font-mono text-xs font-bold hidden">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Địa chỉ chi tiết -->
+          <div id="field-address">
+            <label class="block text-xs font-bold uppercase tracking-wider text-ink/75 mb-1.5">Địa chỉ chi tiết (Tòa / Số nhà / Đường) *</label>
+            <input type="text" id="cust-address" oninput="clearFieldError('address')" placeholder="VD: Tòa S1.02 Vinhomes Grand Park hoặc số nhà, tên đường tại Linh Xuân..." class="w-full px-4 py-3 rounded-xl bg-white border-2 border-ink/25 focus:border-ink focus:shadow-[3px_3px_0px_#11bab3] focus:outline-none text-sm transition-all" />
+            <p id="err-address" class="hidden mt-1.5 text-[11px] font-semibold text-berry flex items-center gap-1">
+              <span>⚠</span><span>Vui lòng nhập địa chỉ cụ thể (tối thiểu 6 ký tự)</span>
+            </p>
+          </div>
+
+          <!-- CUSTOM RETRO DATE & TIME PICKER + GHI CHÚ -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Custom Retro Datepicker -->
+            <div class="relative z-50" id="custom-datetime-picker">
+              <label class="block text-xs font-bold uppercase tracking-wider text-ink/75 mb-1.5">Ngày & Giờ nhận (6 PM – 2 AM) *</label>
+              <input type="hidden" id="cust-time" value="" />
+
+              <button type="button" id="datetime-btn" onclick="toggleDateTimePicker()" class="relative w-full pl-10 pr-10 py-3 rounded-xl bg-white border-2 border-ink/25 hover:border-ink text-left text-sm font-semibold text-ink/55 focus:outline-none cursor-pointer transition-all">
+                <span class="pointer-events-none absolute left-3.5 inset-y-0 flex items-center text-primary-dark">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                <span id="datetime-display" class="truncate block">Chọn ngày & giờ giao...</span>
+                <span class="pointer-events-none absolute right-3 inset-y-0 flex items-center text-ink">
+                  <svg id="datetime-chevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </button>
+
+              <p id="err-time" class="hidden mt-1.5 text-[11px] font-semibold text-berry flex items-center gap-1">
+                <span>⚠</span><span>Vui lòng chọn ngày & khung giờ giao tiệc</span>
+              </p>
+
+              <!-- Retro DateTime Popover Panel -->
+              <div id="datetime-popover" class="hidden absolute left-0 sm:w-[340px] w-full mt-2 z-50 rounded-2xl bg-cream border-2 border-ink shadow-[6px_6px_0px_#161B1B] p-4 space-y-4">
+                
+                <!-- Bước 1: Chọn Ngày -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-primary-deep">01 / CHỌN NGÀY TIỆC</span>
+                    <span id="selected-date-text" class="font-mono text-[10px] font-bold text-ink">Hôm nay</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" onclick="selectPartyDate('today', this)" class="date-tab active py-2 px-2 rounded-lg bg-primary text-white border border-ink text-xs font-bold cursor-pointer transition-colors">
+                      Hôm nay
+                    </button>
+                    <button type="button" onclick="selectPartyDate('tomorrow', this)" class="date-tab py-2 px-2 rounded-lg bg-white text-ink border border-ink/25 hover:border-ink text-xs font-bold cursor-pointer transition-colors">
+                      Ngày mai
+                    </button>
+                    <label class="relative py-2 px-2 rounded-lg bg-white text-ink border border-ink/25 hover:border-ink text-xs font-bold text-center cursor-pointer transition-colors flex items-center justify-center gap-1">
+                      <span>Ngày khác</span>
+                      <input type="date" id="native-date-input" onchange="selectCustomCalendarDate(this.value)" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" />
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Bước 2: Chọn Khung Giờ (6 PM - 2 AM) -->
+                <div class="border-t border-dashed border-ink/25 pt-3">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-primary-deep">02 / KHUNG GIỜ (6 PM – 2 AM)</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1.5" id="time-slots-grid">
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('Giao ngay (30–45p)')" class="time-slot col-span-2 py-2 px-3 rounded-lg bg-primary-light/70 hover:bg-primary hover:text-white text-primary-deep border border-ink font-mono text-xs font-bold text-left flex items-center justify-between cursor-pointer transition-colors">
+                      <span>⚡ Giao ngay trong 30 – 45 phút</span>
+                      <span class="text-[10px]">HOT</span>
+                    </button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('18:00 – 19:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">18:00 – 19:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('19:00 – 20:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">19:00 – 20:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('20:00 – 21:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">20:00 – 21:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('21:00 – 22:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">21:00 – 22:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('22:00 – 23:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">22:00 – 23:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('23:00 – 00:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">23:00 – 00:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('00:00 – 01:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">00:00 – 01:00</button>
+                    <button type="button" aria-pressed="false" onclick="selectTimeSlot('01:00 – 02:00')" class="time-slot py-1.5 px-2.5 rounded-lg bg-white hover:bg-primary hover:text-white border border-ink/25 font-mono text-xs font-semibold cursor-pointer transition-colors">01:00 – 02:00</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Ghi chú thêm -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-ink/75 mb-1.5">Ghi chú thêm (Độ ngọt, đá, bài tây...)</label>
+              <input type="text" id="cust-note" placeholder="VD: Ít ngọt, kèm bộ bài tây" class="w-full px-4 py-3 rounded-xl bg-white border-2 border-ink/25 focus:border-ink focus:shadow-[3px_3px_0px_#11bab3] focus:outline-none text-sm transition-all" />
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Retro Receipt Summary -->
+      <div class="lg:col-span-5">
+        <div class="receipt-retro bg-white rounded-2xl border-2 border-ink shadow-[8px_8px_0px_#11bab3] overflow-hidden">
+          <div class="bg-primary text-white p-5 text-center border-b-2 border-ink">
+            <span class="font-serif font-bold text-2xl tracking-wider block">BÔN BAR RECEIPT</span>
+            <span class="font-mono text-[10px] opacity-95 block mt-0.5">CRAFT COCKTAIL • HOME PARTY</span>
+          </div>
+
+          <div class="p-6 font-mono text-xs space-y-4">
+            <div class="flex justify-between text-ink/50 border-b border-dashed border-ink/25 pb-2">
+              <span>MÓN ĐÃ CHỌN</span>
+              <span>THÀNH TIỀN</span>
+            </div>
+
+            <div id="cart-items" class="space-y-3 min-h-[90px]">
+              <p class="text-ink/40 italic text-center py-6 font-sans">Chưa có món nào trong giỏ. Hãy chọn cocktail ở menu phía trên nhé!</p>
+            </div>
+
+            <div class="border-t border-dashed border-ink/30 pt-3 space-y-1.5">
+              <div class="flex justify-between text-ink/75">
+                <span>Phụ kiện tiệc (Xúc xắc/Bài)</span>
+                <span class="text-primary-dark font-bold">MIỄN PHÍ</span>
+              </div>
+              <div class="flex justify-between text-base font-bold text-ink pt-2">
+                <span>TỔNG TẠM TÍNH</span>
+                <span id="cart-total" class="text-primary-dark">0đ</span>
+              </div>
+            </div>
+
+            <div class="pt-3 space-y-3 font-sans">
+              <button type="button" onclick="submitViaZalo()" class="btn-retro w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                <span>Chốt Đơn Nhanh Qua Zalo</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+
+              <button type="button" onclick="submitViaEmail()" class="w-full py-3 px-4 rounded-xl border-2 border-ink text-ink hover:bg-ink hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span>Gửi Phiếu Qua Email</span>
+              </button>
+            </div>
+
+            <p id="order-feedback" class="text-center text-[11px] font-sans font-semibold hidden pt-1"></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative z-0 bg-ink text-cream border-t-4 border-primary overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none opacity-10" style="background-image: radial-gradient(#11bab3 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+    <div class="max-w-6xl mx-auto px-5 py-14 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-cream/15 items-start">
+        
+        <!-- Cột 1: Brand -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-primary border-2 border-cream text-white flex items-center justify-center shadow-[3px_3px_0px_#0A8580]">
+              <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none">
+                <path d="M35 19 L43 23 L22 57 C17 65, 22 76, 32 76 C41 76, 46 67, 42 58 C39 51, 31 49, 25 53" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M43 23 L53 17 L53 75 M53 49 C62 44, 74 49, 74 61 C74 73, 62 77, 53 73" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif font-bold text-3xl text-white tracking-tight block leading-none">bôn bar</span>
+              <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-primary font-bold block mt-1">HOME PARTY MIXOLOGY</span>
+            </div>
+          </div>
+
+          <p class="text-sm text-cream/75 leading-relaxed max-w-sm">
+            Trạm pha chế cocktail tận cửa dành cho những buổi tụ tập tại gia. Đủ vị sành điệu, đủ đồ chơi khuấy động không khí suốt đêm.
+          </p>
+        </div>
+
+        <!-- Cột 2: Khu vực phục vụ & Điều hướng -->
+        <div class="md:col-span-4 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-primary font-bold block">// KHU VỰC GIAO TIỆC</span>
+          <ul class="space-y-2.5 text-sm text-cream/85">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+              <span><strong class="text-white">Trạm 1:</strong> Vinhomes Grand Park (TP. Thủ Đức)</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+              <span><strong class="text-white">Trạm 2:</strong> Phường Linh Xuân (Thủ Đức cũ)</span>
+            </li>
+          </ul>
+
+          <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono text-cream/70">
+            <a href="#concept" class="hover:text-primary transition-colors">→ Trải nghiệm</a>
+            <a href="#menu" class="hover:text-primary transition-colors">→ Menu Cocktail</a>
+            <a href="#checkout" class="hover:text-primary transition-colors">→ Đặt tiệc nhanh</a>
+          </div>
+        </div>
+
+        <!-- Cột 3: Kết nối & Back to top -->
+        <div class="md:col-span-3 flex flex-col md:items-end justify-between space-y-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-primary font-bold block">// CHỐT TIỆC NHANH</span>
+          
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
+            <a href="https://zalo.me" target="_blank" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white border-2 border-cream shadow-[3px_3px_0px_#0A8580] text-xs font-bold uppercase tracking-wider text-center transition-transform hover:-translate-y-0.5">
+              Nhắn Zalo Bôn Bar ↗
+            </a>
+            <a href="https://facebook.com" target="_blank" class="px-5 py-2.5 rounded-xl bg-transparent hover:bg-white/10 text-cream border-2 border-cream/40 hover:border-cream text-xs font-bold uppercase tracking-wider text-center transition-colors">
+              Fanpage Facebook ↗
+            </a>
+          </div>
+
+          <p class="font-mono text-[11px] text-cream/60">bonbar.homeparty@gmail.com</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60 font-mono">
+        <span>© 2026 BÔN BAR — HOME PARTY. ALL RIGHTS RESERVED.</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="group inline-flex items-center gap-2 text-cream hover:text-primary transition-colors cursor-pointer">
+          <span>LÊN ĐẦU TRANG</span>
+          <span class="w-7 h-7 rounded-lg border border-cream/30 group-hover:border-primary group-hover:bg-primary group-hover:text-ink flex items-center justify-center transition-all">↑</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM CART BAR -->
+  <div id="sticky-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-lg bg-ink text-cream px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-primary flex items-center justify-between transition-all duration-300 translate-y-28 opacity-0">
+    <div>
+      <span class="text-[11px] text-cream/70 block">Giỏ tiệc của bạn (<span id="sticky-count">0</span> món)</span>
+      <span id="sticky-total" class="font-mono font-bold text-base text-primary">0đ</span>
+    </div>
+    <a href="#checkout" class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs font-bold uppercase tracking-wider transition-colors">
+      Đặt ngay →
+    </a>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const menuItems = [
+      {
+        id: 'berry-fizz',
+        name: 'Berry Blush Punch',
+        size: 'Ly lẻ 350ml / Chai mini',
+        price: 89000,
+        vibe: 'chill',
+        profile: 'Chua Ngọt • Dễ Uống',
+        tag: 'Best Seller • Từ 89K',
+        notes: ['Dâu tây tươi', 'Vodka', 'Chanh vàng', 'Soda'],
+        color: 'from-[#D94154] to-[#F07887]'
+      },
+      {
+        id: 'sunset-couple',
+        name: 'Midnight Velvet',
+        size: 'Set 2 Ly Couple Date',
+        price: 169000,
+        vibe: 'couple',
+        profile: 'Thơm Thảo Mộc • Êm Dịu',
+        tag: 'Couple Date',
+        notes: ['Đào ngâm', 'Gin thảo mộc', 'Hương thảo', 'Tonic'],
+        color: 'from-[#E88D34] to-[#F5B461]'
+      },
+      {
+        id: 'tropical-party',
+        name: 'Bôn Bar Tropical Tank',
+        size: 'Bình Vòi Rót 1.5L (4-5 người)',
+        price: 349000,
+        vibe: 'party',
+        profile: 'Nhiệt Đới • Bùng Nổ',
+        tag: 'Tặng Xúc Xắc + Bài',
+        notes: ['Chanh dây', 'Rum trắng', 'Dứa nướng', 'Bạc hà'],
+        color: 'from-[#11bab3] to-[#4ADAD4]'
+      },
+      {
+        id: 'emerald-sour',
+        name: 'Kiwi Emerald Sour',
+        size: 'Ly lẻ 350ml / Chai mini',
+        price: 95000,
+        vibe: 'chill',
+        profile: 'Chua Thanh • Mát Lạnh',
+        tag: 'Chua Thanh Dễ Uống',
+        notes: ['Kiwi xanh', 'Tequila', 'Mật ong', 'Chanh tươi'],
+        color: 'from-[#3D9970] to-[#74C69D]'
+      },
+      {
+        id: 'crimson-party',
+        name: 'Red Velvet Party Tank',
+        size: 'Bình Vòi Rót 2.5L (6-8 người)',
+        price: 499000,
+        vibe: 'party',
+        profile: 'Đậm Vị • Sành Điệu',
+        tag: 'Full Set Party',
+        notes: ['Việt quất', 'Dâu rừng', 'Gin', 'Cam đỏ'],
+        color: 'from-[#B52B3D] to-[#E05365]'
+      },
+      {
+        id: 'lychee-rose',
+        name: 'Lychee Rose Martini',
+        size: 'Set 2 Ly Couple Date',
+        price: 179000,
+        vibe: 'couple',
+        profile: 'Ngọt Ngào • Quyến Rũ',
+        tag: 'Lãng Mạn',
+        notes: ['Vải thiều', 'Nước hoa hồng', 'Vodka', 'Chanh dây'],
+        color: 'from-[#D15B78] to-[#F095AC]'
+      }
+    ];
+
+    let cart = {};
+    const formatVND = (num) => num.toLocaleString('vi-VN') + 'đ';
+
+    const bbSvgMini = `
+      <svg class="w-7 h-7 opacity-80 shrink-0" viewBox="0 0 100 100" fill="none">
+        <path d="M35 19 L43 23 L22 57 C17 65, 22 76, 32 76 C41 76, 46 67, 42 58 C39 51, 31 49, 25 53" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M43 23 L53 17 L53 75 M53 49 C62 44, 74 49, 74 61 C74 73, 62 77, 53 73" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    // ==========================================
+    // 1. CUSTOM RETRO DROPDOWN LOGIC
+    // ==========================================
+    function toggleAreaDropdown() {
+      const menu = document.getElementById('area-dropdown-menu');
+      const chevron = document.getElementById('area-chevron');
+      document.getElementById('datetime-popover').classList.add('hidden');
+      document.getElementById('datetime-chevron').classList.remove('rotate-180');
+
+      menu.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function selectArea(value, label) {
+      document.getElementById('cust-area').value = value;
+      document.getElementById('area-selected-label').textContent = label;
+
+      document.querySelectorAll('.area-option').forEach(opt => {
+        const isMatch = opt.textContent.includes(value);
+        opt.classList.toggle('bg-primary-light/60', isMatch);
+        opt.classList.toggle('text-primary-deep', isMatch);
+        opt.classList.toggle('bg-white', !isMatch);
+        opt.classList.toggle('text-ink', !isMatch);
+        opt.querySelector('.check-mark').classList.toggle('hidden', !isMatch);
+      });
+
+      toggleAreaDropdown();
+    }
+
+    // ==========================================
+    // 2. CUSTOM RETRO DATE & TIME PICKER LOGIC
+    // ==========================================
+    let selectedDateLabel = 'Hôm nay';
+    let selectedSlotLabel = '';
+
+    const nativeDateInput = document.getElementById('native-date-input');
+    if (nativeDateInput) {
+      const todayISO = new Date().toISOString().split('T')[0];
+      nativeDateInput.min = todayISO;
+    }
+
+    function toggleDateTimePicker() {
+      const popover = document.getElementById('datetime-popover');
+      const chevron = document.getElementById('datetime-chevron');
+      document.getElementById('area-dropdown-menu').classList.add('hidden');
+      document.getElementById('area-chevron').classList.remove('rotate-180');
+
+      popover.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function selectPartyDate(type, btnEl) {
+      document.querySelectorAll('.date-tab').forEach(b => {
+        b.classList.remove('active', 'bg-primary', 'text-white', 'border-ink');
+        b.classList.add('bg-white', 'text-ink', 'border-ink/25');
+      });
+      if (btnEl) {
+        btnEl.classList.add('active', 'bg-primary', 'text-white', 'border-ink');
+        btnEl.classList.remove('bg-white', 'text-ink', 'border-ink/25');
+      }
+
+      const now = new Date();
+      if (type === 'today') {
+        selectedDateLabel = `Hôm nay (${now.getDate()}/${now.getMonth() + 1})`;
+      } else if (type === 'tomorrow') {
+        const tmr = new Date(now);
+        tmr.setDate(now.getDate() + 1);
+        selectedDateLabel = `Ngày mai (${tmr.getDate()}/${tmr.getMonth() + 1})`;
+      }
+      document.getElementById('selected-date-text').textContent = selectedDateLabel;
+      updateFinalDateTimeValue();
+    }
+
+    function selectCustomCalendarDate(isoDate) {
+      if (!isoDate) return;
+      const [y, m, d] = isoDate.split('-');
+      selectedDateLabel = `Ngày ${d}/${m}/${y}`;
+      document.getElementById('selected-date-text').textContent = selectedDateLabel;
+
+      document.querySelectorAll('.date-tab').forEach(b => {
+        b.classList.remove('active', 'bg-primary', 'text-white', 'border-ink');
+        b.classList.add('bg-white', 'text-ink', 'border-ink/25');
+      });
+      updateFinalDateTimeValue();
+    }
+
+    function selectTimeSlot(slot) {
+      selectedSlotLabel = slot;
+      document.querySelectorAll('.time-slot').forEach(btn => {
+        const isSelected = btn.textContent.includes(slot.replace('Giao ngay (30–45p)', 'Giao ngay'));
+        btn.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      updateFinalDateTimeValue();
+      clearFieldError('time');
+      toggleDateTimePicker();
+    }
+
+    function updateFinalDateTimeValue() {
+      if (!selectedSlotLabel) return;
+      const fullVal = `${selectedSlotLabel} • ${selectedDateLabel}`;
+      document.getElementById('cust-time').value = fullVal;
+      const displayEl = document.getElementById('datetime-display');
+      const btnEl = document.getElementById('datetime-btn');
+      displayEl.textContent = fullVal;
+      btnEl.classList.remove('text-ink/55');
+      btnEl.classList.add('text-ink', 'border-ink', 'shadow-[3px_3px_0px_#11bab3]');
+    }
+
+    document.addEventListener('click', (e) => {
+      const areaDrop = document.getElementById('custom-area-dropdown');
+      const areaMenu = document.getElementById('area-dropdown-menu');
+      if (areaDrop && !areaDrop.contains(e.target) && !areaMenu.classList.contains('hidden')) {
+        areaMenu.classList.add('hidden');
+        document.getElementById('area-chevron').classList.remove('rotate-180');
+      }
+
+      const dtPicker = document.getElementById('custom-datetime-picker');
+      const dtPopover = document.getElementById('datetime-popover');
+      if (dtPicker && !dtPicker.contains(e.target) && !dtPopover.classList.contains('hidden')) {
+        dtPopover.classList.add('hidden');
+        document.getElementById('datetime-chevron').classList.remove('rotate-180');
+      }
+    });
+
+    // ==========================================
+    // 3. STRICT FORM VALIDATION
+    // ==========================================
+    function setFieldError(fieldKey, isError) {
+      const errEl = document.getElementById(`err-${fieldKey}`);
+      const inputEl = fieldKey === 'time' ? document.getElementById('datetime-btn') : document.getElementById(`cust-${fieldKey}`);
+      const wrapperEl = fieldKey === 'time' ? document.getElementById('custom-datetime-picker') : document.getElementById(`field-${fieldKey}`);
+
+      if (isError) {
+        errEl.classList.remove('hidden');
+        inputEl.classList.add('border-berry', 'bg-berry/5');
+        inputEl.classList.remove('border-ink/25', 'border-ink');
+        wrapperEl.classList.remove('shake-error');
+        void wrapperEl.offsetWidth;
+        wrapperEl.classList.add('shake-error');
+      } else {
+        errEl.classList.add('hidden');
+        inputEl.classList.remove('border-berry', 'bg-berry/5');
+        inputEl.classList.add('border-ink/25');
+      }
+    }
+
+    function clearFieldError(fieldKey) {
+      setFieldError(fieldKey, false);
+    }
+
+    function validateOrderForm() {
+      const nameVal = document.getElementById('cust-name').value.trim();
+      const rawPhone = document.getElementById('cust-phone').value.replace(/\s+/g, '');
+      const addressVal = document.getElementById('cust-address').value.trim();
+      const timeVal = document.getElementById('cust-time').value.trim();
+
+      const vnPhoneRegex = /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/;
+
+      let isValid = true;
+      let firstInvalidEl = null;
+
+      if (nameVal.length < 2) {
+        setFieldError('name', true);
+        isValid = false;
+        firstInvalidEl = firstInvalidEl || document.getElementById('cust-name');
+      } else {
+        setFieldError('name', false);
+      }
+
+      if (!vnPhoneRegex.test(rawPhone)) {
+        setFieldError('phone', true);
+        isValid = false;
+        firstInvalidEl = firstInvalidEl || document.getElementById('cust-phone');
+      } else {
+        setFieldError('phone', false);
+      }
+
+      if (addressVal.length < 6) {
+        setFieldError('address', true);
+        isValid = false;
+        firstInvalidEl = firstInvalidEl || document.getElementById('cust-address');
+      } else {
+        setFieldError('address', false);
+      }
+
+      if (!timeVal) {
+        setFieldError('time', true);
+        isValid = false;
+        firstInvalidEl = firstInvalidEl || document.getElementById('datetime-btn');
+      } else {
+        setFieldError('time', false);
+      }
+
+      if (!isValid && firstInvalidEl) {
+        firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const feedback = document.getElementById('order-feedback');
+        feedback.textContent = '⚠ Vui lòng kiểm tra lại các mục được đánh dấu đỏ bên trái nhé!';
+        feedback.className = 'text-center text-[11px] text-berry font-sans font-semibold pt-1';
+        feedback.classList.remove('hidden');
+      }
+
+      return isValid;
+    }
+
+    // ==========================================
+    // 4. MENU & CART LOGIC
+    // ==========================================
+    const groovyIllustrations = {"berry-fizz": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" aria-hidden=\"true\" class=\"groovy-art\"><rect width=\"360\" height=\"210\" fill=\"#f4d9d5\"/><g transform=\"translate(198 108) rotate(-8)\"><path d=\"M-35 -65Q0 -73 35 -63L26 60Q0 70 -25 59Z\" fill=\"#b4a9c9\" opacity=\".65\"/><path d=\"M-29 -39Q-4 -32 29 -41L22 54Q0 62 -21 53Z\" fill=\"#bd6880\" opacity=\".88\"/><path d=\"M-23 -24l21 -7 9 23 -24 8Z M5 11l19 4 -6 20 -20 -5Z M-20 23l17 -4 8 20 -20 5Z\" fill=\"#fff5e8\" opacity=\".67\"/><path d=\"M-15 -54L-25 -86L-3 -91\" fill=\"none\" stroke=\"#d28a50\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-32 -63Q0 -55 34 -63\" fill=\"none\" stroke=\"#b4a9c9\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(263 49)\" fill=\"#d78ca4\"><path d=\"M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z\"/><circle r=\"5\" fill=\"#f3cc75\"/></g><g transform=\"translate(88 70)\"><path d=\"M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15\" fill=\"none\" stroke=\"#ad7689\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(116 141)\"><path d=\"M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z\" fill=\"#d6ad66\"/><circle r=\"17\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.5\"/><path d=\"M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"18\" y=\"191\" fill=\"#85665d\" font-family=\"Caveat, cursive\" font-size=\"17\" transform=\"rotate(-5 18 191)\">berry notes</text></svg>", "sunset-couple": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" aria-hidden=\"true\" class=\"groovy-art\"><rect width=\"360\" height=\"210\" fill=\"#f5e3c8\"/><g transform=\"translate(135 116) rotate(-12)\"><path d=\"M-60 -39Q0 -48 59 -39Q48 10 5 22L4 66 34 72Q42 79 30 81H-30Q-40 76 -30 71L-4 66 -5 22Q-48 11 -60 -39Z\" fill=\"#a6b7bd\" opacity=\".72\"/><path d=\"M-50 -27Q0 -18 49 -28Q31 6 0 13Q-31 7 -50 -27Z\" fill=\"#d79b65\"/><path d=\"M-59 -39Q-5 -30 59 -39\" fill=\"none\" stroke=\"#f8f0de\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 -18L42 -69\" fill=\"none\" stroke=\"#b97552\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"-18\" rx=\"10\" ry=\"12\" fill=\"#a0a45c\" transform=\"rotate(25 16 -18)\"/></g><g transform=\"translate(233 100) rotate(12)\"><path d=\"M-60 -39Q0 -48 59 -39Q48 10 5 22L4 66 34 72Q42 79 30 81H-30Q-40 76 -30 71L-4 66 -5 22Q-48 11 -60 -39Z\" fill=\"#b8a8bd\" opacity=\".72\"/><path d=\"M-50 -27Q0 -18 49 -28Q31 6 0 13Q-31 7 -50 -27Z\" fill=\"#c78063\"/><path d=\"M-59 -39Q-5 -30 59 -39\" fill=\"none\" stroke=\"#f8f0de\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 -18L42 -69\" fill=\"none\" stroke=\"#b97552\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"-18\" rx=\"10\" ry=\"12\" fill=\"#a0a45c\" transform=\"rotate(25 16 -18)\"/></g><g transform=\"translate(290 42)\"><path d=\"M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15\" fill=\"none\" stroke=\"#b98258\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"18\" y=\"191\" fill=\"#85665d\" font-family=\"Caveat, cursive\" font-size=\"17\" transform=\"rotate(-5 18 191)\">better together</text></svg>", "tropical-party": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" aria-hidden=\"true\" class=\"groovy-art\"><rect width=\"360\" height=\"210\" fill=\"#dce9df\"/><g transform=\"translate(183 105) rotate(-3)\"><path d=\"M-47 -54Q-48 -67 -31 -68H31Q49 -66 47 -53L51 53Q49 65 36 65H-37Q-51 65 -51 52Z\" fill=\"#9cb7ac\" opacity=\".55\"/><path d=\"M-44 -25Q-12 -30 44 -22L45 51Q44 59 35 59H-36Q-44 57 -44 49Z\" fill=\"#e0b760\"/><rect x=\"-37\" y=\"-75\" width=\"74\" height=\"12\" rx=\"5\" fill=\"#c9a56c\"/><path d=\"M22 45H59V54H37V68H27V54H22Z\" fill=\"#9a8169\"/><path d=\"M-25 -12l17 -6 9 19 -20 9Z M10 3l18 5 -5 20 -20 -6Z\" fill=\"#fff0da\" opacity=\".7\"/><path d=\"M-37 -48L-38 35\" fill=\"none\" stroke=\"#fff5df\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(264 52)\"><path d=\"M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z\" fill=\"#d5ae67\"/><circle r=\"17\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.5\"/><path d=\"M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M109 145Q77 117 89 88Q110 101 109 145M108 143Q130 103 146 106Q142 131 108 143\" fill=\"none\" stroke=\"#78947a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"18\" y=\"191\" fill=\"#85665d\" font-family=\"Caveat, cursive\" font-size=\"17\" transform=\"rotate(-5 18 191)\">tropical mood</text></svg>", "emerald-sour": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" aria-hidden=\"true\" class=\"groovy-art\"><rect width=\"360\" height=\"210\" fill=\"#e5e8ce\"/><g transform=\"translate(205 102) rotate(7)\"><path d=\"M-60 -39Q0 -48 59 -39Q48 10 5 22L4 66 34 72Q42 79 30 81H-30Q-40 76 -30 71L-4 66 -5 22Q-48 11 -60 -39Z\" fill=\"#8fa9a4\" opacity=\".72\"/><path d=\"M-50 -27Q0 -18 49 -28Q31 6 0 13Q-31 7 -50 -27Z\" fill=\"#a6b16e\"/><path d=\"M-59 -39Q-5 -30 59 -39\" fill=\"none\" stroke=\"#f8f0de\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 -18L42 -69\" fill=\"none\" stroke=\"#b97552\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"-18\" rx=\"10\" ry=\"12\" fill=\"#a0a45c\" transform=\"rotate(25 16 -18)\"/></g><g transform=\"translate(118 76)\"><path d=\"M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z\" fill=\"#9eaa69\"/><circle r=\"17\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.5\"/><path d=\"M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(267 155)\"><path d=\"M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z\" fill=\"#c6b46c\"/><circle r=\"17\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.5\"/><path d=\"M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(70 135)\"><path d=\"M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15\" fill=\"none\" stroke=\"#829066\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"18\" y=\"191\" fill=\"#85665d\" font-family=\"Caveat, cursive\" font-size=\"17\" transform=\"rotate(-5 18 191)\">fresh & easy</text></svg>", "crimson-party": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" aria-hidden=\"true\" class=\"groovy-art\"><rect width=\"360\" height=\"210\" fill=\"#f2d9c9\"/><g transform=\"translate(188 105) rotate(4)\"><path d=\"M-47 -54Q-48 -67 -31 -68H31Q49 -66 47 -53L51 53Q49 65 36 65H-37Q-51 65 -51 52Z\" fill=\"#c9b2a0\" opacity=\".55\"/><path d=\"M-44 -25Q-12 -30 44 -22L45 51Q44 59 35 59H-36Q-44 57 -44 49Z\" fill=\"#b76565\"/><rect x=\"-37\" y=\"-75\" width=\"74\" height=\"12\" rx=\"5\" fill=\"#c9a56c\"/><path d=\"M22 45H59V54H37V68H27V54H22Z\" fill=\"#9a8169\"/><path d=\"M-25 -12l17 -6 9 19 -20 9Z M10 3l18 5 -5 20 -20 -6Z\" fill=\"#fff0da\" opacity=\".7\"/><path d=\"M-37 -48L-38 35\" fill=\"none\" stroke=\"#fff5df\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(99 59)\" fill=\"#c47a76\"><path d=\"M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z\"/><circle r=\"5\" fill=\"#f3cc75\"/></g><g transform=\"translate(269 133)\"><path d=\"M-22 4Q-24 -23 2 -23Q25 -24 24 0Q25 23 0 24Q-20 23 -22 4Z\" fill=\"#d5aa70\"/><circle r=\"17\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.5\"/><path d=\"M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11\" fill=\"none\" stroke=\"#fff4d9\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><text x=\"18\" y=\"191\" fill=\"#85665d\" font-family=\"Caveat, cursive\" font-size=\"17\" transform=\"rotate(-5 18 191)\">made to share</text></svg>", "lychee-rose": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" aria-hidden=\"true\" class=\"groovy-art\"><rect width=\"360\" height=\"210\" fill=\"#e9ddec\"/><g transform=\"translate(173 110) rotate(-5)\"><path d=\"M-60 -39Q0 -48 59 -39Q48 10 5 22L4 66 34 72Q42 79 30 81H-30Q-40 76 -30 71L-4 66 -5 22Q-48 11 -60 -39Z\" fill=\"#a6adc9\" opacity=\".72\"/><path d=\"M-50 -27Q0 -18 49 -28Q31 6 0 13Q-31 7 -50 -27Z\" fill=\"#ca8ca5\"/><path d=\"M-59 -39Q-5 -30 59 -39\" fill=\"none\" stroke=\"#f8f0de\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 -18L42 -69\" fill=\"none\" stroke=\"#b97552\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"-18\" rx=\"10\" ry=\"12\" fill=\"#a0a45c\" transform=\"rotate(25 16 -18)\"/></g><g transform=\"translate(251 51)\" fill=\"#bf83a5\"><path d=\"M0 -18Q12 -28 15 -10Q34 -9 20 5Q24 23 7 18Q-5 34 -12 15Q-31 14 -19 -2Q-27 -20 -8 -16Z\"/><circle r=\"5\" fill=\"#f3cc75\"/></g><g transform=\"translate(278 119)\"><path d=\"M-12 8Q9 -24 13 -5Q15 12 -1 4Q-12 -4 3 -15\" fill=\"none\" stroke=\"#a58aa8\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M103 143Q84 123 94 111Q111 100 122 119Q127 138 103 143Z\" fill=\"#d69da4\"/><ellipse cx=\"110\" cy=\"120\" rx=\"9\" ry=\"11\" fill=\"#f8eee0\"/><text x=\"18\" y=\"191\" fill=\"#85665d\" font-family=\"Caveat, cursive\" font-size=\"17\" transform=\"rotate(-5 18 191)\">soft floral</text></svg>"};
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menu-grid');
+      const filtered = filter === 'all' ? menuItems : menuItems.filter(i => i.vibe === filter);
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] ? cart[item.id].qty : 0;
+        const flavorPills = item.notes.map(note => `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-ink/25 text-[11px] font-medium text-ink shadow-[1.5px_1.5px_0px_rgba(22,27,27,0.12)]">
+            <span class="text-primary-dark text-[9px]">✦</span>${note}
+          </span>
+        `).join('');
+
+        return `
+          <div data-drink="${item.id}" class="retro-card bg-cream rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-primary-light border border-primary/50 text-primary-deep font-bold">
+                  ${item.tag}
+                </span>
+                <span class="font-mono font-bold text-base text-ink">${formatVND(item.price)}</span>
+              </div>
+
+              <div class="groovy-product">${groovyIllustrations[item.id]}</div>
+              <div class="groovy-product-title"><span class="font-mono text-[10px] uppercase font-bold">${item.size}</span><h3 class="font-serif font-bold text-3xl leading-none mt-1">${item.name}</h3></div>
+
+              <div class="mb-5 p-3 rounded-xl bg-creamDark/70 border border-dashed border-ink/30">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[9px] uppercase tracking-widest text-primary-deep font-bold">TASTING NOTES</span>
+                  <span class="font-mono text-[9px] text-ink/70 font-semibold">${item.profile}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${flavorPills}
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              ${qty === 0 ? `
+                <button onclick="updateCart('${item.id}', 1)" class="btn-add-retro group w-full py-2.5 px-4 rounded-xl bg-white hover:bg-primary text-ink hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer">
+                  <span class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-primary group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16l-8 9-8-9z"/>
+                      <path d="M12 13v7"/>
+                      <path d="M8 20h8"/>
+                    </svg>
+                    <span>Thêm vào tiệc</span>
+                  </span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-primary-light text-primary-deep group-hover:bg-ink group-hover:text-cream transition-colors">
+                    ADD ✦
+                  </span>
+                </button>
+              ` : `
+                <div class="w-full flex items-center justify-between bg-primary text-white border-2 border-ink shadow-[3px_3px_0px_#161B1B] rounded-xl px-3 py-1.5">
+                  <button onclick="updateCart('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-primary-dark hover:bg-ink font-mono font-bold cursor-pointer transition-colors">-</button>
+                  <span class="font-mono text-xs font-bold tracking-wide">${qty} MÓN TRONG TIỆC</span>
+                  <button onclick="updateCart('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-primary-dark hover:bg-ink font-mono font-bold cursor-pointer transition-colors">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateCart(id, delta) {
+      const product = menuItems.find(i => i.id === id);
+      if (!cart[id]) {
+        cart[id] = { ...product, qty: 0 };
+      }
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) {
+        delete cart[id];
+      }
+      
+      const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+      renderMenu(activeFilter);
+      renderCart();
+    }
+
+    function renderCart() {
+      const itemsContainer = document.getElementById('cart-items');
+      const keys = Object.keys(cart);
+      let total = 0;
+      let totalCount = 0;
+
+      if (keys.length === 0) {
+        itemsContainer.innerHTML = `<p class="text-ink/40 italic text-center py-6 font-sans">Chưa có món nào trong giỏ. Hãy chọn cocktail ở menu phía trên nhé!</p>`;
+      } else {
+        itemsContainer.innerHTML = keys.map(k => {
+          const item = cart[k];
+          const sub = item.price * item.qty;
+          total += sub;
+          totalCount += item.qty;
+          return `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-bold text-ink block">${item.name} <span class="text-primary-dark">x${item.qty}</span></span>
+                <span class="text-[10px] text-ink/55 font-sans">${item.size}</span>
+              </div>
+              <span class="font-bold text-ink">${formatVND(sub)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cart-total').textContent = formatVND(total);
+      document.getElementById('header-badge').textContent = totalCount;
+      document.getElementById('sticky-count').textContent = totalCount;
+      document.getElementById('sticky-total').textContent = formatVND(total);
+
+      const stickyBar = document.getElementById('sticky-bar');
+      if (totalCount > 0) {
+        stickyBar.classList.remove('translate-y-28', 'opacity-0');
+      } else {
+        stickyBar.classList.add('translate-y-28', 'opacity-0');
+      }
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const area = document.getElementById('cust-area').value;
+      const address = document.getElementById('cust-address').value.trim();
+      const time = document.getElementById('cust-time').value.trim();
+      const note = document.getElementById('cust-note').value.trim() || 'Không có';
+
+      const keys = Object.keys(cart);
+      let itemsText = '';
+      let total = 0;
+
+      if (keys.length === 0) {
+        itemsText = '- Tư vấn giúp mình menu cocktail nhé!';
+      } else {
+        keys.forEach(k => {
+          const item = cart[k];
+          const sub = item.price * item.qty;
+          total += sub;
+          itemsText += `- ${item.name} (${item.size}) x${item.qty}: ${formatVND(sub)}\n`;
+        });
+      }
+
+      return `ĐƠN SHIP TIỆC BÔN BAR (6 PM - 2 AM)\n` +
+             `------------------------\n` +
+             `• Khách: ${name}\n` +
+             `• SĐT: ${phone}\n` +
+             `• Khu vực: ${area}\n` +
+             `• Địa chỉ: ${address}\n` +
+             `• Thời gian nhận: ${time}\n` +
+             `• Ghi chú: ${note}\n` +
+             `------------------------\n` +
+             `Danh sách món:\n${itemsText}` +
+             (total > 0 ? `Tổng tạm tính: ${formatVND(total)}` : '');
+    }
+
+    function submitViaZalo() {
+      if (!validateOrderForm()) return;
+
+      const msg = buildOrderMessage();
+      navigator.clipboard?.writeText(msg);
+
+      const feedback = document.getElementById('order-feedback');
+      feedback.textContent = '✓ Thông tin hợp lệ! Đã sao chép phiếu tiệc, đang mở Zalo Bôn Bar...';
+      feedback.className = 'text-center text-[11px] text-primary-dark font-sans font-semibold pt-1';
+      feedback.classList.remove('hidden');
+
+      setTimeout(() => {
+        window.open('https://zalo.me/', '_blank');
+      }, 600);
+    }
+
+    function submitViaEmail() {
+      if (!validateOrderForm()) return;
+
+      const msg = buildOrderMessage();
+      const subject = encodeURIComponent('[BÔN BAR - SHIP ONLY] Đơn đặt tiệc mới');
+      const body = encodeURIComponent(msg);
+      
+      const feedback = document.getElementById('order-feedback');
+      feedback.textContent = '✓ Đang mở ứng dụng Email để gửi đơn tới bonbar.homeparty@gmail.com...';
+      feedback.className = 'text-center text-[11px] text-primary-dark font-sans font-semibold pt-1';
+      feedback.classList.remove('hidden');
+
+      window.location.href = `mailto:bonbar.homeparty@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-primary', 'text-white', 'border-ink', 'shadow-[2px_2px_0px_#161B1B]');
+          b.classList.add('bg-cream', 'text-ink', 'border-ink/30');
+        });
+        btn.classList.add('active', 'bg-primary', 'text-white', 'border-ink', 'shadow-[2px_2px_0px_#161B1B]');
+        btn.classList.remove('bg-cream', 'text-ink', 'border-ink/30');
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      const heroEl = document.getElementById('hero-parallax');
+      if (!heroEl || window.innerWidth < 1024) return;
+      const x = (window.innerWidth / 2 - e.pageX) / 45;
+      const y = (window.innerHeight / 2 - e.pageY) / 45;
+      heroEl.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    selectPartyDate('today', document.querySelector('.date-tab'));
+    renderMenu();
+  </script>
+</body>
+</html>
