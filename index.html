@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BÔN BAR — Home Party | Cocktail Tận Cửa</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2294%22%20height%3D%2294%22%20rx%3D%2223%22%20fill%3D%22%2311bab3%22%20stroke%3D%22%23161B1B%22%20stroke-width%3D%225%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M35%2019%20L43%2023%20L22%2057%20C17%2065%2C%2022%2076%2C%2032%2076%20C41%2076%2C%2046%2067%2C%2042%2058%20C39%2051%2C%2031%2049%2C%2025%2053%22%2F%3E%3Cpath%20d%3D%22M43%2023%20L53%2017%20L53%2075%20M53%2049%20C62%2044%2C%2074%2049%2C%2074%2061%20C74%2073%2C%2062%2077%2C%2053%2073%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +285,20 @@ body,header{background:#faf2e7!important;} header{border-bottom:1px solid #b9a89
 footer{background:#345e59!important;border-top-color:#d8bd8a!important;} footer .text-primary{color:#eed6a5!important;}
 
 </style>
+<style>
+@media (max-width: 639px) {
+  .hero-ship-ticket { display:grid; grid-template-columns:minmax(0,1fr); width:100%; }
+  .hero-ship-ticket > div:first-child { border-right:0; border-bottom:1px dashed #161B1B; padding:8px 12px; }
+  .hero-ship-ticket > div:not(:first-child) { padding:7px 12px; min-width:0; }
+  .hero-ship-ticket > div:last-child { border-top:1px dashed #161b1b26; }
+  .hero-ship-ticket > span { display:none; }
+  .hero-headline h1 { font-size:clamp(48px,14vw,68px); }
+  .hero-headline .hero-at-home { position:static; display:block; width:max-content; margin:4px 0 0; transform:rotate(-6deg); font-size:34px; }
+  .hero-headline > div:first-child { gap:8px; }
+  .hero-headline > div:first-child > span:first-child { font-size:10px; letter-spacing:.12em; }
+  .hero-headline > div:first-child > span:last-child { flex-shrink:0; width:24px; }
+}
+</style>
 </head>
 <body class="font-sans antialiased bg-grain selection:bg-primary selection:text-white">
 
@@ -339,7 +355,7 @@ footer{background:#345e59!important;border-top-color:#d8bd8a!important;} footer 
         <div class="lg:col-span-6 space-y-6 z-10">
           
           <!-- COMPACT RETRO TICKET: XE 2D CHẠY + 2 TRẠM NGĂN CÁCH GỌN GÀNG TRONG 1 HÀNG -->
-          <div class="inline-flex flex-wrap items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0px_#11bab3] overflow-hidden max-w-full">
+          <div class="hero-ship-ticket inline-flex flex-wrap items-center rounded-xl border-2 border-ink bg-white shadow-[3px_3px_0px_#11bab3] overflow-hidden max-w-full">
             
             <!-- Cụm SHIP ONLY + Scooter 2D -->
             <div class="bg-primary text-white px-3 py-1.5 flex items-center gap-1.5 border-r-2 border-dashed border-ink shrink-0">
@@ -375,16 +391,16 @@ footer{background:#345e59!important;border-top-color:#d8bd8a!important;} footer 
           </div>
 
           <!-- Editorial Stacked Headline -->
-          <div class="relative pt-2">
+          <div class="hero-headline relative pt-2">
             <div class="flex items-center gap-3 mb-2">
               <span class="font-mono text-xs uppercase tracking-[0.2em] text-primary-dark font-bold">CRAFT COCKTAIL • MIXOLOGY</span>
               <span class="h-[1.5px] w-10 bg-ink/30"></span>
             </div>
             <h1 class="font-serif font-bold text-6xl sm:text-7xl md:text-[86px] text-ink leading-[0.86] tracking-tight">
-              PARTY<br/>
+              <span class="hero-party-word" style="color:inherit">PARTY</span><br/>
               <span class="text-primary italic pr-2">BAR</span>
             </h1>
-            <span class="font-script text-4xl sm:text-5xl md:text-6xl text-berry font-bold absolute top-4 left-40 sm:left-52 -rotate-6 select-none drop-shadow-[0_2px_0_#F6EFE6]">
+            <span class="hero-at-home font-script text-4xl sm:text-5xl md:text-6xl text-berry font-bold absolute top-4 left-40 sm:left-52 -rotate-6 select-none drop-shadow-[0_2px_0_#F6EFE6]">
               at-home
             </span>
           </div>
