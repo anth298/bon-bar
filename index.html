@@ -436,6 +436,29 @@ footer .footer-bottom{padding-top:16px}
 @media(max-width:639px){.hero-headline h1{font-size:clamp(44px,13vw,70px)!important;margin-top:.25em}.hero-headline .hero-at-home{font-size:.60em;top:calc(-.48em + 3px)!important;-webkit-text-stroke:4px #fff}}
 @media(max-width:360px){.hero-headline h1{font-size:clamp(38px,12vw,45px)!important}}
 </style>
+
+<style>
+/* V5.18 — responsive navigation and editorial contrast */
+#concept .editorial-accent,#menu .editorial-accent,#checkout .editorial-accent{color:#235e58;font-style:italic}
+.groovy-strip-copy strong .editorial-accent{display:inline;font:inherit;color:#235e58;margin:0;letter-spacing:inherit}
+#cart-items .cart-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 8px;line-height:1.45}
+#cart-items .cart-empty br{display:none}
+#cart-items .cart-empty a{margin:0}
+.bar-header-inner{min-width:0}
+.bar-track-nav,.track-copy{min-width:0}
+@media(max-width:950px){
+ header .bar-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 8px;height:auto;min-height:0;padding:10px 12px 6px}
+ header .bar-header-inner>a:first-child{grid-column:1;grid-row:1;min-width:0}
+ header .bar-header-inner>a:last-child{grid-column:2;grid-row:1;white-space:nowrap;flex-shrink:0}
+ header .bar-track-nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px;padding-top:5px;border-top:1px dashed #cbb7a5}
+ header .bar-track{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;min-height:56px;gap:3px;padding:3px 1px;white-space:normal;text-align:center;border-radius:4px}
+ header .track-icon{width:25px;height:25px}
+ header .track-icon svg{width:16px;height:16px}
+ header .track-copy>span{font-size:clamp(11px,3.3vw,13px);line-height:1.15;overflow-wrap:normal}
+ #concept,#menu,#checkout{scroll-margin-top:145px}
+}
+@media(max-width:360px){header .bar-header-inner{padding-inline:10px}header .bar-header-inner>a:last-child{padding-inline:9px;gap:5px}header .bar-track{gap:2px}header .track-copy>span{font-size:11px}}
+</style>
 </head>
 <body class="font-sans antialiased bg-grain selection:bg-primary selection:text-white">
 
@@ -629,7 +652,7 @@ footer .footer-bottom{padding-top:16px}
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
       <div>
         <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// THE EXPERIENCE</span>
-        <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Không chỉ là đồ uống,<br/>đó là <span class="italic text-primary-dark">vibe cuộc vui.</span></h2>
+        <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Không chỉ là đồ uống,<br/>đó là <span class="italic editorial-accent">vibe cuộc vui.</span></h2>
       </div>
       <p class="text-sm text-ink/75 max-w-sm">
         Một buổi hẹn riêng tư, một sinh nhật bất ngờ hay tối cuối tuần cùng hội bạn? Không cần một dịp thật lớn để tạo nên những khoảnh khắc đáng nhớ.
@@ -691,7 +714,7 @@ footer .footer-bottom{padding-top:16px}
       
       <div class="text-center max-w-xl mx-auto mb-10 reveal">
         <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// SIGNATURE MENU</span>
-        <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Cocktail đúng gu, tiệc đúng vibe</h2>
+        <h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Cocktail đúng gu, <span class="editorial-accent italic">tiệc đúng vibe</span></h2>
         <p class="text-sm text-ink/70 mt-2">Một chút chua thanh, một chút ngọt ngào hay vị trái cây nhiệt đới? Khám phá menu cocktail và chọn hương vị hợp với buổi tiệc của bạn.</p>
       </div>
 
@@ -717,7 +740,7 @@ footer .footer-bottom{padding-top:16px}
     </div>
   </section>
 
-  <div class="groovy-strip"><div class="groovy-strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" class="groovy-art" aria-hidden="true"><rect width="360" height="210" fill="#ecd3ac"/><g transform="translate(184 111) scale(1 1)"><path d="M-155 84L-119 38Q-85 26 -48 9L-19 -3Q-9 -7 -7 1Q-5 8 -20 16L-30 24L-9 18Q1 17 3 23Q4 30 -6 34L-29 45Q-38 54 -62 51L-114 100Z" fill="#d99578" stroke="#69463b" stroke-width="1.4" stroke-linejoin="round"/><path d="M-155 84L-119 38L-90 66L-114 100Z" fill="#286861"/><path d="M-30 24L-47 31M-29 45L-42 43" stroke="#69463b" stroke-width="1.2" fill="none"/></g><g transform="translate(170 88) rotate(19) scale(1.02)"><path d="M-61 -37Q-5 -47 60 -38Q48 4 5 23L4 65Q34 67 36 75Q0 82 -36 75Q-31 67 -4 65L-5 23Q-47 7 -61 -37Z" fill="#a8bec0" fill-opacity=".45" stroke="#286861" stroke-width="1.6"/><path d="M-53 -25Q-3 -13 51 -25Q36 6 0 15Q-36 5 -53 -25Z" fill="#be5941"/><path d="M-60 -38Q0 -29 60 -38M-48 -30Q-43 -13 -27 -4" fill="none" stroke="#faecd7" stroke-width="2" stroke-linecap="round"/><path d="M18 -5L41 -66" stroke="#69463b" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20" cy="-10" rx="10" ry="12" fill="#78894e" transform="rotate(25 20 -10)"/><circle cx="24" cy="-14" r="3" fill="#be5941"/></g><path d="M254 36q2 10 11 12q-9 2 -11 12q-2 -10 -11 -12q9 -2 11 -12Z" fill="#286861"/><g transform="translate(61 43)"><path d="M-21 0Q-21 -21 0 -21Q21 -21 21 0Q21 21 0 21Q-21 21 -21 0" fill="#e7bd65" stroke="#69463b" stroke-width="1.2"/><circle r="17" fill="none" stroke="#faecd7" stroke-width="1.8"/><path d="M0 -16V16M-16 0H16M-13.44 -13.44L13.44 13.44M-13.44 13.44L13.44 -13.44" stroke="#faecd7" stroke-width="1.5"/></g></svg></div><div class="groovy-strip-copy"><span> BÔN BAR / HOME PARTY </span><strong>Good drinks.<br>Good company.</strong></div><div class="groovy-strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" class="groovy-art" aria-hidden="true"><rect width="360" height="210" fill="#ecd3ac"/><g transform="translate(176 111) scale(-1 1)"><path d="M-155 84L-119 38Q-85 26 -48 9L-19 -3Q-9 -7 -7 1Q-5 8 -20 16L-30 24L-9 18Q1 17 3 23Q4 30 -6 34L-29 45Q-38 54 -62 51L-114 100Z" fill="#d99578" stroke="#69463b" stroke-width="1.4" stroke-linejoin="round"/><path d="M-155 84L-119 38L-90 66L-114 100Z" fill="#286861"/><path d="M-30 24L-47 31M-29 45L-42 43" stroke="#69463b" stroke-width="1.2" fill="none"/></g><g transform="translate(190 88) rotate(-19) scale(1.02)"><path d="M-61 -37Q-5 -47 60 -38Q48 4 5 23L4 65Q34 67 36 75Q0 82 -36 75Q-31 67 -4 65L-5 23Q-47 7 -61 -37Z" fill="#a8bec0" fill-opacity=".45" stroke="#286861" stroke-width="1.6"/><path d="M-53 -25Q-3 -13 51 -25Q36 6 0 15Q-36 5 -53 -25Z" fill="#e8a9b6"/><path d="M-60 -38Q0 -29 60 -38M-48 -30Q-43 -13 -27 -4" fill="none" stroke="#faecd7" stroke-width="2" stroke-linecap="round"/><path d="M18 -5L41 -66" stroke="#69463b" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20" cy="-10" rx="10" ry="12" fill="#78894e" transform="rotate(25 20 -10)"/><circle cx="24" cy="-14" r="3" fill="#be5941"/></g><path d="M102 28q2 10 11 12q-9 2 -11 12q-2 -10 -11 -12q9 -2 11 -12Z" fill="#be5941"/><g transform="translate(306 46)"><path d="M-22 0Q-22 -22 0 -22Q22 -22 22 0Q22 22 0 22Q-22 22 -22 0" fill="#e7bd65" stroke="#69463b" stroke-width="1.2"/><circle r="18" fill="none" stroke="#faecd7" stroke-width="1.8"/><path d="M0 -17V17M-17 0H17M-14.08 -14.08L14.08 14.08M-14.08 14.08L14.08 -14.08" stroke="#faecd7" stroke-width="1.5"/></g></svg></div></div>
+  <div class="groovy-strip"><div class="groovy-strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" class="groovy-art" aria-hidden="true"><rect width="360" height="210" fill="#ecd3ac"/><g transform="translate(184 111) scale(1 1)"><path d="M-155 84L-119 38Q-85 26 -48 9L-19 -3Q-9 -7 -7 1Q-5 8 -20 16L-30 24L-9 18Q1 17 3 23Q4 30 -6 34L-29 45Q-38 54 -62 51L-114 100Z" fill="#d99578" stroke="#69463b" stroke-width="1.4" stroke-linejoin="round"/><path d="M-155 84L-119 38L-90 66L-114 100Z" fill="#286861"/><path d="M-30 24L-47 31M-29 45L-42 43" stroke="#69463b" stroke-width="1.2" fill="none"/></g><g transform="translate(170 88) rotate(19) scale(1.02)"><path d="M-61 -37Q-5 -47 60 -38Q48 4 5 23L4 65Q34 67 36 75Q0 82 -36 75Q-31 67 -4 65L-5 23Q-47 7 -61 -37Z" fill="#a8bec0" fill-opacity=".45" stroke="#286861" stroke-width="1.6"/><path d="M-53 -25Q-3 -13 51 -25Q36 6 0 15Q-36 5 -53 -25Z" fill="#be5941"/><path d="M-60 -38Q0 -29 60 -38M-48 -30Q-43 -13 -27 -4" fill="none" stroke="#faecd7" stroke-width="2" stroke-linecap="round"/><path d="M18 -5L41 -66" stroke="#69463b" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20" cy="-10" rx="10" ry="12" fill="#78894e" transform="rotate(25 20 -10)"/><circle cx="24" cy="-14" r="3" fill="#be5941"/></g><path d="M254 36q2 10 11 12q-9 2 -11 12q-2 -10 -11 -12q9 -2 11 -12Z" fill="#286861"/><g transform="translate(61 43)"><path d="M-21 0Q-21 -21 0 -21Q21 -21 21 0Q21 21 0 21Q-21 21 -21 0" fill="#e7bd65" stroke="#69463b" stroke-width="1.2"/><circle r="17" fill="none" stroke="#faecd7" stroke-width="1.8"/><path d="M0 -16V16M-16 0H16M-13.44 -13.44L13.44 13.44M-13.44 13.44L13.44 -13.44" stroke="#faecd7" stroke-width="1.5"/></g></svg></div><div class="groovy-strip-copy"><span> BÔN BAR / HOME PARTY </span><strong>Good drinks.<br><span class="editorial-accent">Good company.</span></strong></div><div class="groovy-strip-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" class="groovy-art" aria-hidden="true"><rect width="360" height="210" fill="#ecd3ac"/><g transform="translate(176 111) scale(-1 1)"><path d="M-155 84L-119 38Q-85 26 -48 9L-19 -3Q-9 -7 -7 1Q-5 8 -20 16L-30 24L-9 18Q1 17 3 23Q4 30 -6 34L-29 45Q-38 54 -62 51L-114 100Z" fill="#d99578" stroke="#69463b" stroke-width="1.4" stroke-linejoin="round"/><path d="M-155 84L-119 38L-90 66L-114 100Z" fill="#286861"/><path d="M-30 24L-47 31M-29 45L-42 43" stroke="#69463b" stroke-width="1.2" fill="none"/></g><g transform="translate(190 88) rotate(-19) scale(1.02)"><path d="M-61 -37Q-5 -47 60 -38Q48 4 5 23L4 65Q34 67 36 75Q0 82 -36 75Q-31 67 -4 65L-5 23Q-47 7 -61 -37Z" fill="#a8bec0" fill-opacity=".45" stroke="#286861" stroke-width="1.6"/><path d="M-53 -25Q-3 -13 51 -25Q36 6 0 15Q-36 5 -53 -25Z" fill="#e8a9b6"/><path d="M-60 -38Q0 -29 60 -38M-48 -30Q-43 -13 -27 -4" fill="none" stroke="#faecd7" stroke-width="2" stroke-linecap="round"/><path d="M18 -5L41 -66" stroke="#69463b" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="20" cy="-10" rx="10" ry="12" fill="#78894e" transform="rotate(25 20 -10)"/><circle cx="24" cy="-14" r="3" fill="#be5941"/></g><path d="M102 28q2 10 11 12q-9 2 -11 12q-2 -10 -11 -12q9 -2 11 -12Z" fill="#be5941"/><g transform="translate(306 46)"><path d="M-22 0Q-22 -22 0 -22Q22 -22 22 0Q22 22 0 22Q-22 22 -22 0" fill="#e7bd65" stroke="#69463b" stroke-width="1.2"/><circle r="18" fill="none" stroke="#faecd7" stroke-width="1.8"/><path d="M0 -17V17M-17 0H17M-14.08 -14.08L14.08 14.08M-14.08 14.08L14.08 -14.08" stroke="#faecd7" stroke-width="1.5"/></g></svg></div></div>
   <!-- CHECKOUT SECTION -->
   <section id="checkout" class="relative z-30 py-16 md:py-24 max-w-5xl mx-auto px-5 reveal">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -726,7 +749,7 @@ footer .footer-bottom{padding-top:16px}
       <div class="lg:col-span-7 space-y-6">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// BOOKING TICKET • SHIP ONLY</span>
-          <h2 class="font-serif font-bold text-4xl text-ink mt-1">Hẹn một buổi tiệc nhé!</h2>
+          <h2 class="font-serif font-bold text-4xl text-ink mt-1">Hẹn một <span class="editorial-accent italic">buổi tiệc nhé!</span></h2>
           <p class="text-sm text-ink/70 mt-1">Chọn thời điểm, địa điểm và gửi phiếu tiệc qua Zalo hoặc Email. BÔN BAR sẽ cùng bạn chuẩn bị phần còn lại.</p>
         </div>
 
@@ -1404,7 +1427,7 @@ footer .footer-bottom{padding-top:16px}
       let totalCount = 0;
 
       if (keys.length === 0) {
-        itemsContainer.innerHTML = `<div class="cart-empty"><div style="font-size:28px" aria-hidden="true">✧</div><strong>Giỏ tiệc đang trống</strong><br><a href="#menu">Khám phá menu cocktail</a></div>`;
+        itemsContainer.innerHTML = `<div class="cart-empty"><strong>Giỏ tiệc đang trống</strong><br><a href="#menu">Khám phá menu cocktail</a></div>`;
       } else {
         itemsContainer.innerHTML = keys.map(k => {
           const item = cart[k];
