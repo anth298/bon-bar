@@ -518,28 +518,13 @@ footer .footer-bottom{padding-top:16px}
 .experience-row p{font-size:14px;line-height:1.45;color:#4f463e;margin:0}
 @media(max-width:767px){#concept .experience-editorial{grid-template-columns:1fr}.experience-poster{border-right:0;border-bottom:1px dashed #866c43;border-radius:14px 14px 0 0;padding:18px;gap:8px}.experience-poster h3{font-size:36px}.experience-rows{padding:3px 12px 15px}.experience-row{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:9px 0}.experience-row img{width:82px;height:82px}.experience-row p{font-size:12px}.experience-row h4{font-size:21px}}
 
-/* Retro diner interlude — compact brand accent, real HTML typography. */
-.groovy-strip.retro-interlude {
-  display:block; position:relative; overflow:hidden; isolation:isolate;
-  background:#f0dbb1; border-block:1px solid #b58a65;
-}
-.retro-interlude::before,.retro-interlude::after {
-  content:""; position:absolute; inset-block:0; width:clamp(20px,6vw,85px);
-  background:conic-gradient(#286861 25%,transparent 0 50%,#286861 0 75%,transparent 0) 0 0 / 38px 38px;
-  opacity:.85; z-index:-1;
-}
-.retro-interlude::before{left:0}.retro-interlude::after{right:0}
-.retro-interlude-inner{max-width:900px;margin:auto;min-height:180px;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,75px);padding:8px clamp(32px,7vw,100px)}
-.retro-interlude-copy{flex:0 1 auto;min-width:0;position:relative;z-index:1}
-.retro-interlude-copy p{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(30px,4.3vw,58px);font-weight:700;font-style:italic;line-height:1.03;letter-spacing:-.045em;color:#a44732;white-space:nowrap}
+/* Compact, single-artwork retro print. No separate image tile or synthetic checker border. */
+.groovy-strip.retro-interlude{display:block;position:relative;overflow:visible;background:transparent;border:0;padding:0 16px;margin:24px auto;max-width:780px;box-sizing:border-box}
+.retro-interlude-inner{position:relative;display:flex;align-items:center;width:100%;aspect-ratio:756/247;max-width:660px;margin:auto;background:url('../assets/images/brand/good-company.webp') center/100% 100% no-repeat;border-radius:5px;overflow:hidden;container-type:inline-size}
+.retro-interlude-copy{position:relative;z-index:1;width:64%;padding-left:11%;box-sizing:border-box;transform:rotate(-5deg);margin-top:-2%}
+.retro-interlude-copy p{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,7cqw,46px);font-weight:700;font-style:italic;line-height:1.06;letter-spacing:-.04em;color:#a44732;white-space:nowrap}
 .retro-interlude-copy em{color:#286861;font:inherit}
-.retro-interlude-inner img{display:block;width:auto;height:164px;max-width:38%;object-fit:contain;flex:none;mix-blend-mode:multiply}
-@media(max-width:640px){
- .retro-interlude-inner{min-height:120px;gap:10px;padding:8px 27px}
- .retro-interlude-copy p{font-size:clamp(23px,6.5vw,36px)}
- .retro-interlude-inner img{height:105px;max-width:35%}
- .retro-interlude::before,.retro-interlude::after{width:18px;background-size:24px 24px}
-}
+@media(max-width:640px){.groovy-strip.retro-interlude{margin:16px auto;padding:0 12px}.retro-interlude-copy p{font-size:clamp(17px,7cqw,42px)}}
 
 /* Hero sticker: lighter outline and lettering, preserve original placement. */
 
