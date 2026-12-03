@@ -538,9 +538,10 @@ footer .footer-bottom{padding-top:16px}
 @keyframes heroVinylNeedle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-vinyl-disc, .hero-vinyl-needle { animation: none; } }
 
-/* Standalone vintage poster; independent of legacy groovy-strip styles. */
-.bonbar-retro-poster{position:relative;isolation:isolate;width:calc(100% - 32px);max-width:660px;margin:24px auto;container-type:inline-size;overflow:hidden;border-radius:5px;}
-.bonbar-retro-poster>img{display:block;width:100%;height:auto;}
-.bonbar-retro-poster>h2{position:absolute;top:22%;left:12%;margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-style:italic;font-size:7.5cqw;line-height:1.04;letter-spacing:-.045em;color:#a44732;transform:rotate(-6deg);white-space:nowrap;}
-.bonbar-retro-poster>h2 em{display:block;margin-left:5%;color:#286861;font:inherit;}
-@media(max-width:640px){.bonbar-retro-poster{margin:16px auto;}}
+/* Full-bleed vintage strip. Extend only the paper, never stretch the approved artwork. */
+.bonbar-retro-poster{position:relative;width:100%;max-width:none;margin:24px 0;overflow:hidden;background:#efd3a0 url('../assets/images/brand/retro-paper.webp') repeat;}
+.bonbar-retro-poster-inner{position:relative;width:100%;max-width:660px;margin:0 auto;container-type:inline-size;isolation:isolate;}
+.bonbar-retro-poster-inner>img{display:block;width:100%;height:auto;max-height:216px;object-fit:contain;}
+.bonbar-retro-poster-inner>h2{position:absolute;top:22%;left:12%;margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-style:italic;font-size:7.5cqw;line-height:1.04;letter-spacing:-.045em;color:#a44732;transform:rotate(-6deg);white-space:nowrap;}
+.bonbar-retro-poster-inner>h2 em{display:block;margin-left:5%;color:#286861;font:inherit;}
+@media(max-width:640px){.bonbar-retro-poster{margin:16px 0;}}
