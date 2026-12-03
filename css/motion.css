@@ -63,10 +63,10 @@ footer::before{background:repeating-radial-gradient(circle,transparent 0 17px,#1
 .depth-booking-band{background:#f1dfc0}
 .depth-booking-band::before{background:#bc684d}
 #checkout>div>div:first-child{box-shadow:5px 5px 0 #c4aa80}
-#checkout .receipt-retro{box-shadow:9px 10px 0 #713b2d}
-#checkout .receipt-retro>div:first-child{background:#69463b}
-footer{background:#50372d!important}
-footer::before{background:repeating-radial-gradient(circle,transparent 0 17px,#edd6a51a 18px 19px)}
+#checkout .receipt-retro{box-shadow:9px 10px 0 var(--bon-green-deep)}
+#checkout .receipt-retro>div:first-child{background:var(--bon-green-deep)}
+footer{background:var(--bon-green-deep)!important}
+footer::before{background:repeating-radial-gradient(circle,transparent 0 17px,#11bab333 18px 19px)}
 
 /* Receipt printer: the paper travels behind a stationary print head.
    Overflow at the head hides unprinted content; the blank leading edge exits first. */
@@ -89,3 +89,11 @@ footer::before{background:repeating-radial-gradient(circle,transparent 0 17px,#e
 .bon-motion-on .retro-hero #hero-parallax>div:last-child{animation:bonPaperSettle .9s cubic-bezier(.2,.7,.25,1) both,bonFloatPoster 6s 1s ease-in-out infinite;}
 .bon-in-view .experience-row img{animation-fill-mode:backwards;}
 @media(prefers-reduced-motion:reduce){.bb-reprint-line::after{animation:none;display:none}.bon-motion-on .retro-hero #hero-parallax>div:last-child{animation:none!important}}
+
+/* The animated sign-off overlaps the next section, not just its own card. */
+.depth-experience-band{position:relative;z-index:2;overflow:visible;}
+#concept{position:relative;}
+#concept .experience-editorial{position:static;overflow:visible;}
+#concept .good-times-signoff{z-index:5;bottom:0;left:20px;right:auto;transform:translateY(50%) rotate(-5deg);}
+#menu{position:relative;z-index:1;}
+@media(max-width:767px){#concept .good-times-signoff{left:auto;right:20px;bottom:0;transform:translateY(50%) rotate(-4deg);}}
