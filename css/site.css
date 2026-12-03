@@ -551,3 +551,55 @@ footer .footer-bottom{padding-top:16px}
 .bb-strip + #checkout{padding-top:48px}
 @media(max-width:767px){#menu:has(+ .bb-strip){padding-bottom:24px}.bb-strip + #checkout{padding-top:32px}}
 @media(max-width:480px){.bb-strip{height:112px}.bb-copy h2{letter-spacing:-1px;font-size:27px}.bb-side{width:23%}.bb-underline{width:70px}}
+
+/* Editorial depth — restrained print layers, no new artwork or motion. */
+:root{--depth-paper:#faf1e4;--depth-ink:#283c35;--depth-red:#a44732;--depth-teal:#286861;--depth-gold:#e7bd65}
+.retro-hero{isolation:isolate;background:#faf1e4}
+/* One large ink field behind the existing poster; it never covers the copy. */
+.retro-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:62%;right:0;background:#dce3d2;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.retro-hero>div:first-child{opacity:.012!important}
+.retro-hero #hero-parallax{isolation:isolate}
+.retro-hero #hero-parallax .hero-print-frame{isolation:isolate;box-shadow:none;border:1px solid #8b6849;background:#e7bd65;padding:12px;border-radius:5px}
+#hero-parallax::before,#hero-parallax::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:3px;border:1px solid #6c6550;width:min(calc(100% - 20px),28rem);height:100%;top:0;left:50%;box-sizing:border-box}
+#hero-parallax::before{background:#286861;transform:translateX(calc(-50% + 8px)) translateY(6px) rotate(2.5deg)}
+#hero-parallax::after{background:#b75d45;transform:translateX(calc(-50% - 6px)) translateY(9px) rotate(-2deg);z-index:-2}
+/* The two backing sheets sit outside the print; the approved image is untouched. */
+.hero-print-frame>svg{position:relative;z-index:0}
+.retro-ticker{border-block:1px solid #783729!important}
+/* Experience: an inset paper panel instead of a second framed card. */
+#concept{padding-top:clamp(44px,5vw,64px);padding-bottom:clamp(48px,5vw,68px)}
+#concept .experience-editorial{border:1px solid #b49a76;background:#f4e7cd;box-shadow:none;border-radius:6px;grid-template-columns:minmax(0,.86fr) minmax(0,1.64fr);gap:0;isolation:isolate}
+#concept .experience-poster{margin:12px 5px 12px 12px;border:1px solid #9a743d;border-radius:2px;background:#e7bd65;transform:rotate(-1.4deg);box-shadow:3px 4px 0 #c6a36c;padding:20px 20px 36px;overflow:hidden}
+#concept .experience-poster h3{position:relative;z-index:1;font-weight:700}
+#concept .experience-poster::after{content:"";position:absolute;inset:7px;border:1px solid #a67d43;pointer-events:none}
+#concept .experience-rows{padding:7px 20px 7px 24px}
+#concept .experience-row img{border-radius:2px;outline:1px solid #b29a76;outline-offset:2px}
+#concept .experience-row+.experience-row{border-top:1px dashed #b29a76}
+/* Menu is the busiest section. Keep the grid stable and give it a warmer ink field. */
+#menu{background:#eac2b5;border-color:#b77d6c;position:relative;padding-top:clamp(44px,5vw,72px)}
+#menu::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:#a44732;opacity:.7;pointer-events:none}
+#menu .retro-card:not(.is-selected-drink){border-color:#b18b77;box-shadow:2px 3px 0 #c28f7e}
+#menu .retro-card:not(.is-selected-drink):hover{box-shadow:3px 4px 0 #ac7562}
+#menu .groovy-product{border:1px solid #b79e89}
+/* Approved strip dimensions and internal SVG stay exactly as they were. */
+/* Checkout: quiet paper background, order sheet and receipt as two distinct layers. */
+#checkout{max-width:none;background:#e8dfcb;padding-bottom:clamp(48px,6vw,80px);isolation:isolate}
+#checkout .checkout-layout{width:100%;max-width:64rem;margin-inline:auto}
+#checkout .booking-sheet{background:#faf1e4;border:1px solid #c0ad90;border-radius:5px;padding:clamp(14px,2vw,26px);min-width:0;position:relative}
+#checkout .receipt-retro{box-shadow:5px 6px 0 #b9a58a;border-color:#8b7964}
+#checkout .receipt-retro::after{background:linear-gradient(135deg,transparent 50%,#e8dfcb 51%) 0 0/14px 14px repeat-x,linear-gradient(225deg,transparent 50%,#e8dfcb 51%) 0 0/14px 14px repeat-x}
+/* Album-back-cover footer: dark ink, thin inset rules, partial record grooves. */
+footer.editorial-footer{background:#203f39!important;border-top:3px solid #d5ad61!important;isolation:isolate}
+footer.editorial-footer>div:first-child{opacity:.025!important}
+footer.editorial-footer::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-200px;bottom:-270px;pointer-events:none;z-index:-1;background:repeating-radial-gradient(circle,#b9c2a7 0 1px,transparent 1px 13px);opacity:.13}
+footer.editorial-footer .footer-shell{padding-top:clamp(32px,4vw,48px);padding-bottom:28px}
+footer.editorial-footer .footer-main{border-bottom:1px solid #738779}
+footer.editorial-footer .club-signoff{border-bottom:1px solid #738779;color:#f4dfb8}
+footer.editorial-footer .footer-main>div:first-child>div>div:first-child{background:#a44732;border-color:#e7bd65;box-shadow:none}
+footer.editorial-footer .footer-main a[href^="https://zalo"]{background:#e7bd65;color:#203f39;border:1px solid #e7bd65;box-shadow:none}
+footer.editorial-footer .footer-main a[href^="https://zalo"]:hover{background:#f3d594}
+@media(min-width:1024px){.retro-hero #hero-parallax .hero-print-frame{max-width:28rem}.retro-hero #hero-parallax{padding-inline:10px}.retro-hero .hero-headline{z-index:2}#checkout .checkout-layout{gap:28px}}
+@media(max-width:1023px){.retro-hero::before{left:0;top:58%;clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}.retro-hero #hero-parallax{margin-inline:10px}#hero-parallax::before{width:min(100%,28rem);transform:translateX(calc(-50% + 4px)) translateY(4px) rotate(1.4deg)}#hero-parallax::after{width:min(100%,28rem);transform:translateX(calc(-50% - 4px)) translateY(6px) rotate(-1.3deg)}}
+@media(max-width:767px){#concept .experience-editorial{grid-template-columns:1fr}#concept .experience-poster{margin:10px 11px 5px;padding:17px 20px;transform:rotate(-.7deg)}#concept .experience-poster h3{font-size:36px}#concept .experience-rows{padding:6px 15px 13px}#concept .experience-row{gap:12px}#checkout .booking-sheet{padding:13px}footer.editorial-footer .footer-main{gap:24px}}
+@media(max-width:480px){#checkout{padding-inline:12px}.retro-hero #hero-parallax{margin-inline:4px}#concept .experience-rows{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.retro-ticker .animate-marquee{animation:none}.reveal{transition:none}}
