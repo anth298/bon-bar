@@ -348,6 +348,8 @@
     }
 
     function updateCart(id, delta) {
+      const wasEmpty = Object.keys(cart).length === 0;
+      const wasNew = !cart[id];
       const product = menuItems.find(i => i.id === id);
       if (!cart[id]) {
         cart[id] = { ...product, qty: 0 };
@@ -360,6 +362,7 @@
       const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
       renderMenu(activeFilter, id);
       renderCart();
+      window.bonReceiptPrint?.({id, delta, wasEmpty, wasNew, empty: Object.keys(cart).length === 0});
 
     }
 
@@ -378,7 +381,7 @@
           total += sub;
           totalCount += item.qty;
           return `
-            <div class="cart-line">
+            <div class="cart-line" data-print-drink="${item.id}">
               <div class="cart-thumb">${groovyIllustrations[item.id]}</div>
               <div class="cart-info">
                 <div class="cart-meta">

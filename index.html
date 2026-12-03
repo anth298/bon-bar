@@ -22,11 +22,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/utilities.css">
   
-  <script src="./js/tailwind-config.js"></script>
+  
 
-  <link rel="stylesheet" href="./css/site.css?v=editorial-depth-1">
+  <link rel="stylesheet" href="./css/site.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&display=swap" rel="stylesheet">
 
@@ -52,6 +52,8 @@
 
 
 
+
+<style>.reveal{opacity:1!important;transform:none!important}</style><link rel="stylesheet" href="./css/motion.css">
 
 </head>
 <body class="font-sans antialiased bg-grain selection:bg-primary selection:text-white">
@@ -149,7 +151,7 @@
           </div>
 
           <!-- Main Poster Frame -->
-          <div class="hero-print-frame relative w-full max-w-md aspect-[4/5] rounded-2xl border-2 border-ink bg-[#EFE5D8] p-4 sm:p-5 shadow-[10px_10px_0px_#11bab3]">
+          <div class="relative w-full max-w-md aspect-[4/5] rounded-2xl border-2 border-ink bg-[#EFE5D8] p-4 sm:p-5 shadow-[10px_10px_0px_#11bab3]">
             
             <!-- Custom BÔN BAR retro editorial poster -->
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 450" class="block w-full h-full" role="img" aria-label="BÔN BAR Cocktail Party, từ 89K">
@@ -247,13 +249,13 @@
   </div>
 
   <!-- CONCEPT HIGHLIGHTS -->
-<section id="concept" class="py-12 md:py-16 max-w-6xl mx-auto px-5 reveal">
+<div class="depth-experience-band"><section id="concept" class="py-12 md:py-16 max-w-6xl mx-auto px-5 reveal">
   <div class="mb-7"><span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// THE EXPERIENCE</span><h2 class="font-serif font-bold text-4xl sm:text-5xl text-ink mt-1">Không chỉ là đồ uống,<br>đó là <span class="italic editorial-accent">vibe cuộc vui.</span></h2></div>
   <div class="experience-editorial"><div class="experience-poster"><h3>Good times.<br><em>Your way.</em></h3></div><div class="experience-rows"><article class="experience-row"><img src="./assets/images/experience/private-bar.webp" alt="Góc phòng ấm cúng cùng cocktail và đĩa nhạc" width="704" height="704" loading="lazy" decoding="async"><div><h4>Bar tại nhà.</h4><p>Không cần ra quán, một góc nhỏ ở nhà cũng đủ để mở tiệc.<br>Bật nhạc yêu thích, rủ vài người bạn và cùng nhau nâng ly.</p></div></article>
 <article class="experience-row"><img src="./assets/images/experience/dispenser.webp" alt="Bình cocktail đang rót vào ly" width="704" height="704" loading="lazy" decoding="async"><div><h4>Rót theo mood.</h4><p>Bình cocktail có vòi rót, ai thích uống lúc nào thì tự rót lúc đó.<br>Thêm vài viên đá, rồi cứ thong thả nhâm nhi.</p></div></article>
 <article class="experience-row"><img src="./assets/images/experience/party-kit.webp" alt="Bàn tay chia bài bên xúc xắc và cocktail" width="704" height="704" loading="lazy" decoding="async"><div><h4>Chơi tới vui.</h4><p>Chia vài lá bài, lắc xúc xắc và chơi cùng hội bạn.<br>Vừa nhâm nhi cocktail, vừa kể nhau nghe những chuyện trong tuần.</p></div></article>
 </div><div class="good-times-signoff" aria-label="Make it your night"><span aria-hidden="true">✦</span> Make it your night! <span aria-hidden="true">✧</span></div></div>
-</section>
+</section></div>
 <!-- INTERACTIVE COCKTAIL MENU -->
   <section id="menu" class="py-16 md:py-24 bg-creamDark/60 border-y-2 border-ink/15">
     <div class="max-w-6xl mx-auto px-5">
@@ -293,11 +295,11 @@
     <svg class="bb-grain" aria-hidden="true"><filter id="bbnoise"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#bbnoise)" opacity=".65"/></svg>
   </section>
   <!-- CHECKOUT SECTION -->
-  <section id="checkout" class="relative z-30 py-16 md:py-24 px-5">
-    <div class="checkout-layout grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-5xl mx-auto reveal">
+  <div class="depth-booking-band"><section id="checkout" class="relative z-30 py-16 md:py-24 max-w-5xl mx-auto px-5 reveal">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       
       <!-- Left: Customer Info Form -->
-      <div class="booking-sheet lg:col-span-7 space-y-6">
+      <div class="lg:col-span-7 space-y-6">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-primary-dark font-bold">// BOOKING TICKET • SHIP ONLY</span>
           <h2 class="font-serif font-bold text-4xl text-ink mt-1">Hẹn một <span class="editorial-accent italic">buổi tiệc nhé!</span></h2>
@@ -460,7 +462,7 @@
           </div>
 
           <div class="p-6 font-mono text-xs space-y-4">
-            <div class="flex justify-between text-ink/50 border-b border-dashed border-ink/25 pb-2">
+            <div class="bb-printer" id="bb-printer"><div class="bb-print-head" aria-hidden="true"><i></i></div><div class="bb-print-window"><div class="bb-print-paper" id="bb-print-paper"><div class="flex justify-between text-ink/50 border-b border-dashed border-ink/25 pb-2">
               <span>GIỎ TIỆC CỦA BẠN</span>
               <span>THÀNH TIỀN</span>
             </div>
@@ -480,7 +482,8 @@
               </div>
             </div>
 
-            <div class="pt-3 space-y-3 font-sans">
+            </div></div></div>
+<div class="pt-3 space-y-3 font-sans">
               <button type="button" onclick="submitViaZalo()" class="btn-retro w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
                 <span>Chốt Đơn Nhanh Qua Zalo</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -497,10 +500,10 @@
       </div>
 
     </div>
-  </section>
+  </section></div>
 
   <!-- FOOTER -->
-  <footer class="editorial-footer relative z-0 bg-ink text-cream border-t-4 border-primary overflow-hidden">
+  <footer class="relative z-0 bg-ink text-cream border-t-4 border-primary overflow-hidden">
     <div class="absolute inset-0 pointer-events-none opacity-10" style="background-image: radial-gradient(#11bab3 1px, transparent 1px); background-size: 20px 20px;"></div>
 
     <div class="footer-shell max-w-6xl mx-auto px-5 py-14 relative z-10">
@@ -593,5 +596,7 @@
   <!-- JAVASCRIPT LOGIC -->
   <script src="./js/data/cocktails.js"></script>
 <script src="./js/app.js"></script>
-<dialog id="calendar-dialog" aria-labelledby="calendar-title"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="calendar-title" class="calendar-title">Chọn ngày tiệc</h2><button type="button" class="calendar-close" onclick="closeCalendar()" aria-label="Đóng lịch">×</button></div><div class="calendar-head"><button type="button" id="calendar-prev" onclick="moveMonth(-1)" aria-label="Tháng trước">‹</button><strong id="calendar-month" aria-live="polite"></strong><button type="button" onclick="moveMonth(1)" aria-label="Tháng sau">›</button></div><div class="calendar-grid" id="calendar-days"></div></dialog><script src="./js/calendar.js"></script></body>
+<dialog id="calendar-dialog" aria-labelledby="calendar-title"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="calendar-title" class="calendar-title">Chọn ngày tiệc</h2><button type="button" class="calendar-close" onclick="closeCalendar()" aria-label="Đóng lịch">×</button></div><div class="calendar-head"><button type="button" id="calendar-prev" onclick="moveMonth(-1)" aria-label="Tháng trước">‹</button><strong id="calendar-month" aria-live="polite"></strong><button type="button" onclick="moveMonth(1)" aria-label="Tháng sau">›</button></div><div class="calendar-grid" id="calendar-days"></div></dialog><script src="./js/calendar.js"></script><script src="./js/motion.js"></script>
+<script src="./js/receipt-print.js"></script>
+</body>
 </html>

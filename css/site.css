@@ -520,7 +520,7 @@ footer .footer-bottom{padding-top:16px}
 
 /* Compact, single-artwork retro print. No separate image tile or synthetic checker border. */
 .groovy-strip.retro-interlude{display:block;position:relative;overflow:visible;background:transparent;border:0;padding:0 16px;margin:24px auto;max-width:780px;box-sizing:border-box}
-.retro-interlude-inner{position:relative;display:flex;align-items:center;width:100%;aspect-ratio:756/247;max-width:660px;margin:auto;background:url('../assets/images/brand/good-company.webp') center/100% 100% no-repeat;border-radius:5px;overflow:hidden;container-type:inline-size}
+.retro-interlude-inner{position:relative;display:flex;align-items:center;width:100%;aspect-ratio:756/247;max-width:660px;margin:auto;background:url("../assets/images/brand/retro-poster-01.webp") center/100% 100% no-repeat;border-radius:5px;overflow:hidden;container-type:inline-size}
 .retro-interlude-copy{position:relative;z-index:1;width:64%;padding-left:11%;box-sizing:border-box;transform:rotate(-5deg);margin-top:-2%}
 .retro-interlude-copy p{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,7cqw,46px);font-weight:700;font-style:italic;line-height:1.06;letter-spacing:-.04em;color:#a44732;white-space:nowrap}
 .retro-interlude-copy em{color:#286861;font:inherit}
@@ -552,54 +552,41 @@ footer .footer-bottom{padding-top:16px}
 @media(max-width:767px){#menu:has(+ .bb-strip){padding-bottom:24px}.bb-strip + #checkout{padding-top:32px}}
 @media(max-width:480px){.bb-strip{height:112px}.bb-copy h2{letter-spacing:-1px;font-size:27px}.bb-side{width:23%}.bb-underline{width:70px}}
 
-/* Editorial depth — restrained print layers, no new artwork or motion. */
-:root{--depth-paper:#faf1e4;--depth-ink:#283c35;--depth-red:#a44732;--depth-teal:#286861;--depth-gold:#e7bd65}
-.retro-hero{isolation:isolate;background:#faf1e4}
-/* One large ink field behind the existing poster; it never covers the copy. */
-.retro-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:62%;right:0;background:#dce3d2;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
-.retro-hero>div:first-child{opacity:.012!important}
-.retro-hero #hero-parallax{isolation:isolate}
-.retro-hero #hero-parallax .hero-print-frame{isolation:isolate;box-shadow:none;border:1px solid #8b6849;background:#e7bd65;padding:12px;border-radius:5px}
-#hero-parallax::before,#hero-parallax::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:3px;border:1px solid #6c6550;width:min(calc(100% - 20px),28rem);height:100%;top:0;left:50%;box-sizing:border-box}
-#hero-parallax::before{background:#286861;transform:translateX(calc(-50% + 8px)) translateY(6px) rotate(2.5deg)}
-#hero-parallax::after{background:#b75d45;transform:translateX(calc(-50% - 6px)) translateY(9px) rotate(-2deg);z-index:-2}
-/* The two backing sheets sit outside the print; the approved image is untouched. */
-.hero-print-frame>svg{position:relative;z-index:0}
-.retro-ticker{border-block:1px solid #783729!important}
-/* Experience: an inset paper panel instead of a second framed card. */
-#concept{padding-top:clamp(44px,5vw,64px);padding-bottom:clamp(48px,5vw,68px)}
-#concept .experience-editorial{border:1px solid #b49a76;background:#f4e7cd;box-shadow:none;border-radius:6px;grid-template-columns:minmax(0,.86fr) minmax(0,1.64fr);gap:0;isolation:isolate}
-#concept .experience-poster{margin:12px 5px 12px 12px;border:1px solid #9a743d;border-radius:2px;background:#e7bd65;transform:rotate(-1.4deg);box-shadow:3px 4px 0 #c6a36c;padding:20px 20px 36px;overflow:hidden}
-#concept .experience-poster h3{position:relative;z-index:1;font-weight:700}
-#concept .experience-poster::after{content:"";position:absolute;inset:7px;border:1px solid #a67d43;pointer-events:none}
-#concept .experience-rows{padding:7px 20px 7px 24px}
-#concept .experience-row img{border-radius:2px;outline:1px solid #b29a76;outline-offset:2px}
-#concept .experience-row+.experience-row{border-top:1px dashed #b29a76}
-/* Menu is the busiest section. Keep the grid stable and give it a warmer ink field. */
-#menu{background:#eac2b5;border-color:#b77d6c;position:relative;padding-top:clamp(44px,5vw,72px)}
-#menu::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:#a44732;opacity:.7;pointer-events:none}
-#menu .retro-card:not(.is-selected-drink){border-color:#b18b77;box-shadow:2px 3px 0 #c28f7e}
-#menu .retro-card:not(.is-selected-drink):hover{box-shadow:3px 4px 0 #ac7562}
-#menu .groovy-product{border:1px solid #b79e89}
-/* Approved strip dimensions and internal SVG stay exactly as they were. */
-/* Checkout: quiet paper background, order sheet and receipt as two distinct layers. */
-#checkout{max-width:none;background:#e8dfcb;padding-bottom:clamp(48px,6vw,80px);isolation:isolate}
-#checkout .checkout-layout{width:100%;max-width:64rem;margin-inline:auto}
-#checkout .booking-sheet{background:#faf1e4;border:1px solid #c0ad90;border-radius:5px;padding:clamp(14px,2vw,26px);min-width:0;position:relative}
-#checkout .receipt-retro{box-shadow:5px 6px 0 #b9a58a;border-color:#8b7964}
-#checkout .receipt-retro::after{background:linear-gradient(135deg,transparent 50%,#e8dfcb 51%) 0 0/14px 14px repeat-x,linear-gradient(225deg,transparent 50%,#e8dfcb 51%) 0 0/14px 14px repeat-x}
-/* Album-back-cover footer: dark ink, thin inset rules, partial record grooves. */
-footer.editorial-footer{background:#203f39!important;border-top:3px solid #d5ad61!important;isolation:isolate}
-footer.editorial-footer>div:first-child{opacity:.025!important}
-footer.editorial-footer::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-200px;bottom:-270px;pointer-events:none;z-index:-1;background:repeating-radial-gradient(circle,#b9c2a7 0 1px,transparent 1px 13px);opacity:.13}
-footer.editorial-footer .footer-shell{padding-top:clamp(32px,4vw,48px);padding-bottom:28px}
-footer.editorial-footer .footer-main{border-bottom:1px solid #738779}
-footer.editorial-footer .club-signoff{border-bottom:1px solid #738779;color:#f4dfb8}
-footer.editorial-footer .footer-main>div:first-child>div>div:first-child{background:#a44732;border-color:#e7bd65;box-shadow:none}
-footer.editorial-footer .footer-main a[href^="https://zalo"]{background:#e7bd65;color:#203f39;border:1px solid #e7bd65;box-shadow:none}
-footer.editorial-footer .footer-main a[href^="https://zalo"]:hover{background:#f3d594}
-@media(min-width:1024px){.retro-hero #hero-parallax .hero-print-frame{max-width:28rem}.retro-hero #hero-parallax{padding-inline:10px}.retro-hero .hero-headline{z-index:2}#checkout .checkout-layout{gap:28px}}
-@media(max-width:1023px){.retro-hero::before{left:0;top:58%;clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}.retro-hero #hero-parallax{margin-inline:10px}#hero-parallax::before{width:min(100%,28rem);transform:translateX(calc(-50% + 4px)) translateY(4px) rotate(1.4deg)}#hero-parallax::after{width:min(100%,28rem);transform:translateX(calc(-50% - 4px)) translateY(6px) rotate(-1.3deg)}}
-@media(max-width:767px){#concept .experience-editorial{grid-template-columns:1fr}#concept .experience-poster{margin:10px 11px 5px;padding:17px 20px;transform:rotate(-.7deg)}#concept .experience-poster h3{font-size:36px}#concept .experience-rows{padding:6px 15px 13px}#concept .experience-row{gap:12px}#checkout .booking-sheet{padding:13px}footer.editorial-footer .footer-main{gap:24px}}
-@media(max-width:480px){#checkout{padding-inline:12px}.retro-hero #hero-parallax{margin-inline:4px}#concept .experience-rows{padding-inline:12px}}
-@media(prefers-reduced-motion:reduce){.retro-ticker .animate-marquee{animation:none}.reveal{transition:none}}
+/* Editorial exploration: large colour fields, offset paper and an open experience spread. */
+.retro-hero{isolation:isolate;background:#faf1e4!important;padding-block:64px 75px!important}
+.retro-hero::before{content:"";position:absolute;inset:0 0 0 52%;background:#286861;clip-path:polygon(13% 0,100% 0,100% 100%,0 100%);z-index:-1}
+.retro-hero::after{content:"";position:absolute;right:-110px;bottom:-220px;width:540px;height:540px;border:1px solid #f0d8a66b;border-radius:50%;box-shadow:0 0 0 30px #f0d8a615,0 0 0 70px #f0d8a61a,0 0 0 110px #f0d8a612;z-index:-1;pointer-events:none}
+.retro-hero #hero-parallax>div:last-child{transform:rotate(3deg);border:1px solid #6e4632;border-radius:2px;background:#f6e2b9;box-shadow:9px 12px 0 #183d36;isolation:isolate}
+.retro-hero #hero-parallax>div:last-child::before{content:"";position:absolute;inset:0;background:#c36345;transform:rotate(-8deg) translate(-10px,6px);z-index:-1;border:1px solid #674b37}
+.retro-hero #hero-parallax>div:last-child>svg{position:relative;background:#f6e2b9}
+.retro-ticker{background:#a44732!important;color:#fff0d4!important;border-color:#713b2d!important}
+.depth-experience-band{background:#faf1e4;position:relative;isolation:isolate;overflow:hidden}
+.depth-experience-band::before{content:"";position:absolute;inset:0 57% 0 0;background:#eddbb4;clip-path:polygon(0 0,86% 0,100% 100%,0 100%);z-index:-1}
+#concept{padding-block:48px 62px!important}
+#concept .experience-editorial{border:0;border-radius:0;background:transparent;box-shadow:none;grid-template-columns:minmax(0,.83fr) minmax(0,1.5fr);gap:36px;margin-bottom:0}
+#concept .experience-poster{background:#a44732;color:#f8e6bd;border:0;border-radius:0;transform:rotate(-3deg);padding:34px 26px;align-self:center;min-height:238px;box-shadow:7px 8px 0 #286861;isolation:isolate}
+#concept .experience-poster::before{content:"";position:absolute;inset:10px;border:1px solid #eddbb48c;pointer-events:none}
+#concept .experience-poster h3{color:#fae9c4;font-size:clamp(34px,4.5vw,64px)}
+#concept .experience-poster h3 em{color:#f2ca73}
+#concept .experience-rows{padding:0 0 0 14px}
+#concept .experience-row{grid-template-columns:126px minmax(0,1fr);gap:20px;padding:10px 0}
+#concept .experience-row img{width:126px;height:100px;border:4px solid #fff5df;border-radius:0;box-shadow:2px 3px 0 #ac9778;transform:rotate(-2deg)}
+#concept .experience-row:nth-child(2) img{transform:rotate(2deg)}
+#concept .good-times-signoff{left:18px;bottom:26px;transform:translateY(100%) rotate(-5deg)}
+#menu{position:relative;isolation:isolate;background:#244f49!important;border:0!important;padding-top:56px!important}
+#menu::before{content:"COCKTAIL";position:absolute;right:1%;top:0;font:700 clamp(90px,18vw,240px)/.9 Fraunces,Georgia,serif;letter-spacing:-.07em;color:#fff2d30a;z-index:-1;pointer-events:none;max-width:99%;overflow:hidden}
+#menu>div>div:first-child{max-width:none;text-align:left;margin:0 0 26px!important}
+#menu>div>div:first-child h2{color:#fff0d2!important;max-width:850px}
+#menu>div>div:first-child h2 .editorial-accent{color:#efc66f!important}
+#menu>div>div:first-child p,#menu>div>div:first-child>span{color:#ebd9b7!important}
+#menu #vibe-filters{justify-content:flex-start;margin-bottom:26px}
+#menu .retro-card{box-shadow:3px 4px 0 #183830;border-color:#c3a88c}
+#menu .retro-card.is-selected-drink{outline:3px solid #e7bd65;outline-offset:3px}
+.depth-booking-band{background:#eddbb4;position:relative;isolation:isolate;overflow:hidden}
+.depth-booking-band::before{content:"";position:absolute;inset:0 0 0 55%;background:#b85a42;clip-path:polygon(17% 0,100% 0,100% 100%,0 100%);z-index:-1}
+.depth-booking-band #checkout{padding-top:48px!important;padding-bottom:64px!important}
+#checkout>div>div:first-child{background:#faf1e4;padding:24px;border:1px solid #a78a64;box-shadow:5px 5px 0 #c4aa80}
+#checkout .receipt-retro{box-shadow:9px 10px 0 #713b2d;transform:rotate(1deg)}
+footer{background:#193c36!important;border-top:0!important;isolation:isolate}
+footer::before{content:"";position:absolute;right:-140px;top:-200px;width:560px;height:560px;border-radius:50%;background:repeating-radial-gradient(circle,#edd6a500 0 17px,#edd6a51a 18px 19px);z-index:-1;pointer-events:none}
+@media(max-width:767px){.retro-hero{padding-block:35px 46px!important}.retro-hero::before{inset:45% 0 0;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}.retro-hero #hero-parallax>div:last-child{max-width:85%;transform:rotate(2deg)}.depth-experience-band::before{inset:0 0 65%;clip-path:none}#concept{padding-block:32px 48px!important}#concept .experience-editorial{grid-template-columns:1fr;gap:22px}#concept .experience-poster{min-height:0;padding:23px 22px;margin:0 12px;transform:rotate(-2deg)}#concept .experience-poster h3{font-size:42px}#concept .experience-rows{padding:0}#concept .experience-row{grid-template-columns:85px minmax(0,1fr);gap:12px}#concept .experience-row img{width:85px;height:82px}#concept .good-times-signoff{bottom:-4px;left:auto;right:12px}#menu{padding-top:36px!important}#menu>div>div:first-child h2{font-size:36px}#menu #vibe-filters{justify-content:center}.depth-booking-band::before{inset:60% 0 0;clip-path:none}#checkout>div>div:first-child{padding:15px}#checkout .receipt-retro{transform:none}.depth-booking-band #checkout{padding-top:32px!important;padding-bottom:36px!important}}

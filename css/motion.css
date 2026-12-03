@@ -1,0 +1,91 @@
+
+/* Brand-first editorial motion — preview V3 */
+:root{--bon-green:#11bab3;--bon-green-deep:#065a56;--bon-green-dark:#0a8580;--bon-paper:#faf1e4}
+.retro-hero::before{background:var(--bon-green)!important}
+.retro-hero::after{border-color:#065a5655;box-shadow:0 0 0 30px #065a5612,0 0 0 70px #065a561a,0 0 0 110px #065a5612}
+.retro-hero #hero-parallax>div:last-child{box-shadow:9px 12px 0 var(--bon-green-deep)}
+.retro-hero #hero-parallax>div:last-child::before{background:#edc77d;transform:rotate(-8deg) translate(-10px,6px)}
+.retro-hero h1>.text-primary{color:var(--bon-green-dark)!important}
+.retro-ticker{background:var(--bon-green)!important;color:#123a35!important;border-color:var(--bon-green-deep)!important}
+.depth-experience-band::before{background:#c9e5d7}
+#concept .experience-poster{background:var(--bon-green-deep);box-shadow:7px 8px 0 var(--bon-green)}
+#concept .experience-poster h3 em{color:#a8eee2}
+#menu{background:var(--bon-green-deep)!important}
+#menu::before{color:#11bab326}
+#menu>div>div:first-child h2 .editorial-accent{color:#7ce4d5!important}
+#menu .retro-card.is-selected-drink{outline-color:#11bab3}
+.depth-booking-band{background:#e0eee2}
+.depth-booking-band::before{background:var(--bon-green)}
+#checkout>div>div:first-child{box-shadow:5px 5px 0 #a5cbc0}
+#checkout .receipt-retro{box-shadow:9px 10px 0 var(--bon-green-deep)}
+#checkout .receipt-retro>div:first-child{background:var(--bon-green-deep)}
+footer{background:var(--bon-green-deep)!important}
+footer::before{background:repeating-radial-gradient(circle,transparent 0 17px,#11bab333 18px 19px)}
+/* Motion on individual layers, not layout; no new height. */
+@keyframes bonPaperSettle{from{opacity:.15;translate:0 20px;rotate:-4deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes bonInkIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes bonPostcard{0%{opacity:.2;translate:-16px 8px;rotate:-4deg}100%{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes bonCheersLeft{0%,62%,100%{rotate:0deg}20%{rotate:8deg;translate:5px 0}31%{rotate:3deg;translate:2px 0}43%{rotate:0deg;translate:0 0}}
+@keyframes bonCheersRight{0%,62%,100%{rotate:0deg}20%{rotate:-8deg;translate:-5px 0}31%{rotate:-3deg;translate:-2px 0}43%{rotate:0deg;translate:0 0}}
+@keyframes bonPrintSpark{0%,65%,100%{scale:1;opacity:.75}22%{scale:1.24;opacity:1}37%{scale:.92;opacity:.8}}
+@keyframes bonReceipt{from{opacity:.15;translate:0 -16px}to{opacity:1;translate:0 0}}
+.bon-motion-on .retro-hero h1{animation:bonInkIn .7s ease-out both}
+.bon-motion-on .retro-hero #hero-parallax>div:last-child{animation:bonPaperSettle .9s cubic-bezier(.2,.7,.25,1) both}
+.bon-in-view .experience-poster{animation:bonPaperSettle .65s ease-out both}
+.bon-in-view .experience-row img{animation:bonPostcard .65s ease-out both}
+.bon-in-view .experience-row:nth-child(2) img{animation-delay:.12s}
+.bon-in-view .experience-row:nth-child(3) img{animation-delay:.24s}
+.experience-row img{transition:translate .25s ease,rotate .25s ease}
+@media(hover:hover){.experience-row:hover img{translate:0 -5px;rotate:2deg}.bar-track:hover .track-icon{rotate:-9deg;translate:0 -2px}.bar-track .track-icon{transition:rotate .2s,translate .2s}}
+.bb-strip .bb-side>g{transform-box:fill-box;transform-origin:center bottom}
+.bb-strip.bon-in-view .bb-left>g{animation:bonCheersLeft 6.4s ease-in-out infinite}
+.bb-strip.bon-in-view .bb-right>g{animation:bonCheersRight 6.4s ease-in-out infinite}
+.bb-strip.bon-in-view .bb-side>path:not(:first-of-type){transform-box:fill-box;transform-origin:center;animation:bonPrintSpark 6.4s ease-in-out infinite}
+.bon-in-view .receipt-retro{animation:bonReceipt .65s ease-out both}
+@media(prefers-reduced-motion:reduce){.bon-motion-on .retro-hero h1,.bon-motion-on .retro-hero #hero-parallax>div:last-child,.bon-in-view .experience-poster,.bon-in-view .experience-row img,.bb-strip.bon-in-view .bb-side>g,.bb-strip.bon-in-view .bb-side>path,.bon-in-view .receipt-retro{animation:none!important}.experience-row img,.bar-track .track-icon{transition:none!important}}
+
+
+/* Warm editorial palette — V4. Brand turquoise remains an accent. */
+.retro-hero{background:#faf1e4!important}
+.retro-hero::before{background:#e9c78a!important}
+.retro-hero::after{border-color:#a4473238;box-shadow:0 0 0 30px #a4473209,0 0 0 70px #a4473210,0 0 0 110px #a4473209}
+.retro-hero #hero-parallax>div:last-child{box-shadow:9px 12px 0 #a44732}
+.retro-hero #hero-parallax>div:last-child::before{background:#c46749}
+.depth-experience-band::before{background:#eddbb4}
+#concept .experience-poster{background:#a44732;box-shadow:7px 8px 0 #d3a85e}
+#concept .experience-poster h3 em{color:#f2ca73}
+#menu{background:#ebc9bc!important}
+#menu::before{color:#a4473210}
+#menu>div>div:first-child h2{color:#493b30!important}
+#menu>div>div:first-child h2 .editorial-accent{color:#a44732!important}
+#menu>div>div:first-child p,#menu>div>div:first-child>span{color:#69463b!important}
+#menu .retro-card{box-shadow:3px 4px 0 #b68a76;border-color:#c3a88c}
+.depth-booking-band{background:#f1dfc0}
+.depth-booking-band::before{background:#bc684d}
+#checkout>div>div:first-child{box-shadow:5px 5px 0 #c4aa80}
+#checkout .receipt-retro{box-shadow:9px 10px 0 #713b2d}
+#checkout .receipt-retro>div:first-child{background:#69463b}
+footer{background:#50372d!important}
+footer::before{background:repeating-radial-gradient(circle,transparent 0 17px,#edd6a51a 18px 19px)}
+
+/* Receipt printer: the paper travels behind a stationary print head.
+   Overflow at the head hides unprinted content; the blank leading edge exits first. */
+.bb-printer{position:relative;--printer-ink:#69463b;--printer-paper:#fffaf0;margin:0 0 4px;}
+.bb-print-head{position:relative;z-index:2;height:10px;background:#69463b;border-radius:2px;box-shadow:0 2px 0 #3e2b24;display:flex;align-items:center;justify-content:center;}
+.bb-print-head i{display:block;height:2px;width:91%;background:#38271f;border-radius:1px;box-shadow:0 1px 0 #a37b60;}
+.bb-print-window{overflow:hidden;position:relative;background:transparent;}
+.bb-print-paper{background:var(--printer-paper);padding:12px 9px 18px;position:relative;transform:none;border-inline:1px solid #e6d7bb;}
+.bb-print-paper>*+*{margin-top:12px;}
+.bb-print-paper::after{content:"";position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(135deg,transparent 50%,var(--printer-paper) 0) 0 0/10px 5px repeat-x,linear-gradient(225deg,transparent 50%,var(--printer-paper) 0) 0 0/10px 5px repeat-x;pointer-events:none;}
+.bb-printer.is-printing .bb-print-paper{will-change:transform;}
+.bb-printer.is-printing .bb-print-head i{background:#11bab3;box-shadow:0 0 0 1px #38271f;}
+.bb-reprint-line{position:relative;}
+.bb-reprint-line::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#69463b;pointer-events:none;animation:bbHeadScan .48s linear both;}
+@keyframes bbHeadScan{from{top:0;opacity:1}90%{opacity:1}to{top:100%;opacity:0}}
+/* Keep the order controls fixed: the former whole-receipt slide is replaced by the physical feed. */
+.bon-in-view .receipt-retro{animation:none;}
+/* Gentle additional motion in the approved warm editorial design. */
+@keyframes bonFloatPoster{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.bon-motion-on .retro-hero #hero-parallax>div:last-child{animation:bonPaperSettle .9s cubic-bezier(.2,.7,.25,1) both,bonFloatPoster 6s 1s ease-in-out infinite;}
+.bon-in-view .experience-row img{animation-fill-mode:backwards;}
+@media(prefers-reduced-motion:reduce){.bb-reprint-line::after{animation:none;display:none}.bon-motion-on .retro-hero #hero-parallax>div:last-child{animation:none!important}}

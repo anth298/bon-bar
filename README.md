@@ -13,7 +13,7 @@ Mang trải nghiệm quầy bar về không gian của riêng bạn.
 ![HTML](https://img.shields.io/badge/HTML5-A44732?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-286861?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-E7BD65?style=flat-square&logo=javascript&logoColor=161B1B)
-![Tailwind](https://img.shields.io/badge/Tailwind_CDN-286861?style=flat-square&logo=tailwindcss&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-286861?style=flat-square&logo=tailwindcss&logoColor=white)
 
 <img src="assets/images/hero/cocktail-poster.webp" alt="BÔN BAR vintage cocktail artwork" width="460">
 
@@ -82,13 +82,16 @@ bon-bar/
 │       └── hero/
 │           └── cocktail-poster.webp
 ├── css/
+│   ├── utilities.css             # Compiled Tailwind utilities
+│   ├── motion.css                # Motion and warm palette
 │   └── site.css                    # Layout, components & motion
 ├── js/
 │   ├── data/
 │   │   └── cocktails.js            # Product catalog
 │   ├── app.js                     # Menu, cart & booking logic
 │   ├── calendar.js                # Calendar interactions
-│   └── tailwind-config.js         # Tailwind theme configuration
+│   ├── motion.js                 # Viewport-triggered motion
+│   └── receipt-print.js          # Receipt feed and print updates
 ├── .gitignore
 └── README.md
 ```
@@ -97,7 +100,7 @@ Static-first architecture: HTML, CSS và Vanilla JavaScript. Không cần framew
 
 ## Local Development
 
-**Yêu cầu:** Git (nếu clone repository), Python 3 hoặc một static HTTP server tương đương, trình duyệt hiện đại. Cần Internet để tải Tailwind CDN và Google Fonts.
+**Yêu cầu:** Git (nếu clone repository), Python 3 hoặc một static HTTP server tương đương, trình duyệt hiện đại. CSS được đóng gói sẵn; Internet chỉ cần để tải Google Fonts và các liên kết bên ngoài.
 
 ```bash
 git clone https://github.com/anth298/bon-bar.git
@@ -115,7 +118,7 @@ Mở **http://localhost:8000**. Nếu dùng Windows và lệnh `python` không k
 | Giá, tên món, hương vị | `js/data/cocktails.js` |
 | Menu, giỏ tiệc, gửi phiếu | `js/app.js` |
 | Datepicker | `js/calendar.js` |
-| Màu, font, responsive, animation | `css/site.css`, `js/tailwind-config.js` |
+| Màu, font, responsive, animation | `css/site.css`, `css/motion.css` |
 | Artwork | `assets/images/` |
 
 ## Deployment
@@ -166,3 +169,7 @@ Artwork Experience được tạo bằng AI theo định hướng minh họa vin
 <sub>Built for nights worth staying in.</sub>
 
 </div>
+
+## Warm Editorial · Receipt Print
+
+Phiên bản này giữ gam kem, hồng đất, mustard và terracotta; xanh logo chỉ là điểm nhấn. CSS utility được đóng gói sẵn trong `css/utilities.css` (không cần Tailwind CDN hoặc build). `css/motion.css` chứa các hiệu ứng chuyển động; `js/receipt-print.js` quản lý hiệu ứng in khi giỏ thay đổi. Khi thêm món đầu tiên, hiệu ứng chờ đến lúc Party Mix hiện trên màn hình rồi mới chạy. Giấy đi xuống qua đầu in cố định, mép giấy trắng xuất hiện trước chữ. Các lần cập nhật sau chỉ quét lại dòng thay đổi và tổng tiền. Chế độ giảm chuyển động của hệ điều hành được tôn trọng.
