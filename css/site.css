@@ -538,10 +538,16 @@ footer .footer-bottom{padding-top:16px}
 @keyframes heroVinylNeedle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-vinyl-disc, .hero-vinyl-needle { animation: none; } }
 
-/* Full-bleed vintage strip. Extend only the paper, never stretch the approved artwork. */
-.bonbar-retro-poster{position:relative;width:100%;max-width:none;margin:24px 0;overflow:hidden;background:#efd3a0 url('../assets/images/brand/retro-paper.webp') repeat;}
-.bonbar-retro-poster-inner{position:relative;width:100%;max-width:660px;margin:0 auto;container-type:inline-size;isolation:isolate;}
-.bonbar-retro-poster-inner>img{display:block;width:100%;height:auto;max-height:216px;object-fit:contain;}
-.bonbar-retro-poster-inner>h2{position:absolute;top:22%;left:12%;margin:0;font-family:Fraunces,Georgia,serif;font-weight:700;font-style:italic;font-size:7.5cqw;line-height:1.04;letter-spacing:-.045em;color:#a44732;transform:rotate(-6deg);white-space:nowrap;}
-.bonbar-retro-poster-inner>h2 em{display:block;margin-left:5%;color:#286861;font:inherit;}
-@media(max-width:640px){.bonbar-retro-poster{margin:16px 0;}}
+
+/* Approved Retro Printed Strip — compact transition between menu and checkout. */
+.bb-strip{position:relative;display:flex;align-items:center;justify-content:center;height:150px;overflow:hidden;background:#eddbb4;border-block:1px solid #a47c51;isolation:isolate;margin:0;box-sizing:border-box}
+.bb-grain{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:multiply;pointer-events:none;z-index:3}
+.bb-copy{text-align:center;position:relative;z-index:2;padding:15px 0;transform:rotate(-2deg)}
+.bb-copy h2{font-family:Fraunces,Georgia,serif;font-size:clamp(25px,5.7vw,47px);line-height:.99;letter-spacing:-1.7px;margin:0;font-weight:700;color:#a44732}
+.bb-copy em{display:block;color:#286861;font-weight:700;margin-top:4px}
+.bb-side{position:absolute;width:25%;height:100%;top:0;z-index:1}.bb-left{left:0}.bb-right{right:0}
+.bb-underline{width:100px;height:9px;margin:7px auto 0;display:block}
+#menu:has(+ .bb-strip){padding-bottom:40px}
+.bb-strip + #checkout{padding-top:48px}
+@media(max-width:767px){#menu:has(+ .bb-strip){padding-bottom:24px}.bb-strip + #checkout{padding-top:32px}}
+@media(max-width:480px){.bb-strip{height:112px}.bb-copy h2{letter-spacing:-1px;font-size:27px}.bb-side{width:23%}.bb-underline{width:70px}}
