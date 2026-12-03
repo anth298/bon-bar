@@ -550,7 +550,15 @@ footer .footer-bottom{padding-top:16px}
 #menu:has(+ .bb-strip){padding-bottom:40px}
 .bb-strip + #checkout{padding-top:48px}
 @media(max-width:767px){#menu:has(+ .bb-strip){padding-bottom:24px}.bb-strip + #checkout{padding-top:32px}}
-@media(max-width:480px){.bb-strip{height:112px}.bb-copy h2{letter-spacing:-1px;font-size:27px}.bb-side{width:23%}.bb-underline{width:70px}}
+@media(max-width:600px){
+  .bb-strip{height:112px;display:grid;grid-template-columns:27% 46% 27%;align-items:center}
+  .bb-strip .bb-side{position:relative;top:auto;left:auto;right:auto;width:100%;height:110px;overflow:visible}
+  .bb-strip .bb-left{grid-column:1;grid-row:1;transform:scale(1.16);transform-origin:left center}
+  .bb-strip .bb-right{grid-column:3;grid-row:1;transform:scale(1.16);transform-origin:right center}
+  .bb-strip .bb-copy{grid-column:2;grid-row:1;padding:0;min-width:0;transform:rotate(-2deg)}
+  .bb-strip .bb-copy h2{font-size:clamp(21px,6.4vw,34px);letter-spacing:-.8px;line-height:1.05;white-space:nowrap}
+  .bb-strip .bb-underline{width:clamp(55px,19vw,90px);height:7px;margin-top:7px}
+}
 
 /* Editorial exploration: large colour fields, offset paper and an open experience spread. */
 .retro-hero{isolation:isolate;background:#faf1e4!important;padding-block:64px 75px!important}
@@ -590,3 +598,8 @@ footer .footer-bottom{padding-top:16px}
 footer{background:#193c36!important;border-top:0!important;isolation:isolate}
 footer::before{content:"";position:absolute;right:-140px;top:-200px;width:560px;height:560px;border-radius:50%;background:repeating-radial-gradient(circle,#edd6a500 0 17px,#edd6a51a 18px 19px);z-index:-1;pointer-events:none}
 @media(max-width:767px){.retro-hero{padding-block:35px 46px!important}.retro-hero::before{inset:45% 0 0;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}.retro-hero #hero-parallax>div:last-child{max-width:85%;transform:rotate(2deg)}.depth-experience-band::before{inset:0 0 65%;clip-path:none}#concept{padding-block:32px 48px!important}#concept .experience-editorial{grid-template-columns:1fr;gap:22px}#concept .experience-poster{min-height:0;padding:23px 22px;margin:0 12px;transform:rotate(-2deg)}#concept .experience-poster h3{font-size:42px}#concept .experience-rows{padding:0}#concept .experience-row{grid-template-columns:85px minmax(0,1fr);gap:12px}#concept .experience-row img{width:85px;height:82px}#concept .good-times-signoff{bottom:-4px;left:auto;right:12px}#menu{padding-top:36px!important}#menu>div>div:first-child h2{font-size:36px}#menu #vibe-filters{justify-content:center}.depth-booking-band::before{inset:60% 0 0;clip-path:none}#checkout>div>div:first-child{padding:15px}#checkout .receipt-retro{transform:none}.depth-booking-band #checkout{padding-top:32px!important;padding-bottom:36px!important}}
+
+/* Signature footer ornament and legible mobile navigation. */
+footer .footer-cocktail-watermark{position:absolute;right:-30px;bottom:-62px;width:clamp(260px,34vw,470px);height:auto;color:#e8c989;opacity:.16;pointer-events:none;z-index:0;}
+@media(max-width:950px){header .bar-track{flex-direction:row;gap:5px;min-height:56px;padding:3px 2px;}header .track-icon{width:29px;height:29px;}header .track-icon svg{width:29px;height:29px;}header .track-copy>span{font-size:clamp(11px,2.9vw,13px);}}
+@media(max-width:540px){header .bar-track{flex-direction:column;gap:0;}header .track-icon{width:28px;height:28px;}header .track-icon svg{width:28px;height:28px;}header .track-copy>span{font-size:clamp(11px,3.3vw,13px);}footer .footer-cocktail-watermark{right:-60px;bottom:30px;width:300px;opacity:.12;}}
